@@ -380,7 +380,10 @@
   }
   screens.own = function () { return ownForm(false); };
   function ownForm(reg) {
-    var o = st.own || (st.own = { name: '', segment: 'kirana', years: '', need: '', existing: '', method: 'monthly', months: ['', '', '', '', '', '', '', '', '', '', '', ''], bank: ['', '', '', '', '', '', '', '', '', '', '', ''], closed: '', csv: null, csvName: '', error: '' });
+    // "Try your own shop" and "Register my shop" keep separate figures: test numbers typed on this
+    // device must never carry over into a registration sent to Paytm, or the other way round.
+    if (st.own && !!st.own.reg !== reg) { var other = st.ownOther || null; st.ownOther = st.own; st.own = other; }
+    var o = st.own || (st.own = { reg: reg, name: '', segment: 'kirana', years: '', need: '', existing: '', method: 'monthly', months: ['', '', '', '', '', '', '', '', '', '', '', ''], bank: ['', '', '', '', '', '', '', '', '', '', '', ''], closed: '', csv: null, csvName: '', error: '' });
     var segChip = function (v) { return '<button class="chip' + (o.segment === v ? ' on' : '') + '" data-act="ownSeg" data-val="' + v + '">' + segC(v) + '</button>'; };
     var mChip = function (v, l) { return '<button class="chip' + (o.method === v ? ' on' : '') + '" data-act="ownMethod" data-val="' + v + '">' + l + '</button>'; };
     var monthNames = ['Dec 2025', 'Jan 2026', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov 2026'];
@@ -579,7 +582,7 @@
         S.act(st.appId, { status: S.STATUS.cancelled }, { title: 'Cancelled by you in cooling-off', text: 'No fee or penalty', by: m.id, toMerchant: true });
         log(m.id, 'Cancelled in cooling-off', 'No fee or penalty'); render(); break;
       case 'bankOpen': readOwnInputs(); st.own.bankOpen = true; render(); break;
-      case 'regStart': st.regFinish = false; st.own = st.own || null; if (st.own) st.own.error = ''; go('signup'); break;
+      case 'regStart': st.regFinish = false; if (st.own && st.own.reg) st.own.error = ''; go('signup'); break;
       case 'regSave':
         readOwnInputs();
         var o2 = st.own, shopM;
