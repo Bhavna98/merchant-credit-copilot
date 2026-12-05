@@ -126,7 +126,7 @@
       (m.id === 'own' ? '<div style="font-size:13.5px">' + t('ownDataLine', { n: m.weeks.length }) + (m.estimated ? t('estimated') : '') + '</div></div>' : '<div style="font-size:13.5px">' + (m.selfRegistered ? t('selfDeclaredLine', { since: esc(monthYear(m.paytmSince)), n: m.weeks.length }) : t('onPaytmSince', { since: esc(monthYear(m.paytmSince)), n: m.weeks.length })) + '</div></div>') +
       '<label class="field">' + t('qYears') + '<input class="input" id="years" inputmode="numeric" value="' + m.years + '"><span class="small" style="font-weight:400">' + t('hYears') + '</span></label>' +
       '<label class="field">' + t('qNeed') + '<input class="input" id="need" inputmode="numeric" value="' + (st.need || m.need) + '"></label>' +
-      '<label class="field">' + t('qPurpose') + '<input class="input" id="purpose" value="' + esc(m.purpose) + '"></label>' +
+      '<label class="field">' + t('qPurpose') + '<input class="input" id="purpose" value="' + esc(m.purpose || '') + '" placeholder="' + t('ownPurpose') + '"></label>' +
       '<div class="field" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)">' + t('qLoans') + '<div class="chips">' + chip(!hasLoan, 'loan', 'no', t('no')) + chip(hasLoan, 'loan', 'yes', t('yes')) + '</div>' +
       (hasLoan ? (m.existingLoan ? '<div class="note blue"><b>' + (m.existingLoan.amount ? t('loanOf', { what: esc(m.existingLoan.what), amount: inr(m.existingLoan.amount) }) : esc(m.existingLoan.what)) + '</b><br>' + t('loanRepaying', { amount: inr(m.existingLoan.monthly) }) + '</div>' : '<div class="note blue">' + t('loanNone') + '</div>') : '') +
       '<span class="small" style="font-weight:400">' + t('loanNote') + '</span></div>' +
@@ -469,7 +469,7 @@
     var existing = num(o.existing) || 0;
     var m = {
       id: 'own', owner: t('ownYou'), shop: o.name || t('ownMyShop'), segment: o.segment, area: t('ownArea'), paytmSince: t('ownSince'),
-      years: num(o.years) || 0, need: num(o.need) || 50000, purpose: t('ownPurpose'), language: I.name(st.lang),
+      years: num(o.years) || 0, need: num(o.need) || 50000, purpose: (o.purpose || '').trim(), language: I.name(st.lang),
       existingLoan: existing ? { what: t('ownLoan'), amount: 0, monthly: existing } : null,
       registration: 'Not yet', bureau: t('ownBureau'), weeks: weeks, estimated: o.method === 'monthly', bankWeeks: bankWeeks.length ? bankWeeks : null
     };
