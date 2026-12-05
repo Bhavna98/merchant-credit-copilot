@@ -1,0 +1,12 @@
+{
+  "name": "merchant-credit-copilot",
+  "version": "0.2.0",
+  "description": "FT26 Group A04 prototype: cash-flow credit for Paytm merchants (synthetic data, not a credit decision)",
+  "private": true,
+  "scripts": {
+    "build-data": "node tools/build_data.js",
+    "live": "node tests/live_check.js",
+    "test": "node --test tests/engine.test.js tests/store.test.js tests/store_supabase.test.js tests/metrics.test.js tests/secrets.test.js tests/i18n.test.js"
+  },
+  "license": "UNLICENSED"
+}

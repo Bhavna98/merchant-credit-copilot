@@ -1,0 +1,10 @@
+Copyright (c) 2026 Bhavna98. All rights reserved.
+
+This code is shared publicly for viewing only, as part of an academic project
+(Fintech and the Platform Economy, SBM-NMIMS, FT26 Group A04).
+
+No permission is granted to copy, modify, publish, distribute or use this code,
+in whole or in part, without the written permission of the author.
+
+The bundled Supabase client (js/vendor/supabase-2.119.2.js) belongs to its own
+authors and keeps its own MIT licence (js/vendor/supabase-LICENSE.txt).

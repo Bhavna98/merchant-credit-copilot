@@ -1,0 +1,12 @@
+# Never upload these
+.env
+.env.*
+*.local
+node_modules/
+# Supabase secret key or database password must never be in any file here
+# Editor and system clutter
+.DS_Store
+Thumbs.db
+.vscode/
+*.log
+__pycache__/
