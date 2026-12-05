@@ -1,0 +1,86 @@
+[
+ {
+  "email": "sunita@example.com",
+  "role": "merchant",
+  "merchant": "sunita",
+  "lender": null,
+  "name": "Sunita Patil"
+ },
+ {
+  "email": "imran@example.com",
+  "role": "merchant",
+  "merchant": "imran",
+  "lender": null,
+  "name": "Imran Shaikh"
+ },
+ {
+  "email": "mousumi@example.com",
+  "role": "merchant",
+  "merchant": "mousumi",
+  "lender": null,
+  "name": "Mousumi Das"
+ },
+ {
+  "email": "dinesh@example.com",
+  "role": "merchant",
+  "merchant": "dinesh",
+  "lender": null,
+  "name": "Dinesh Jain"
+ },
+ {
+  "email": "prakash@example.com",
+  "role": "merchant",
+  "merchant": "prakash",
+  "lender": null,
+  "name": "Prakash Shetty"
+ },
+ {
+  "email": "kavita@example.com",
+  "role": "merchant",
+  "merchant": "kavita",
+  "lender": null,
+  "name": "Kavita Desai"
+ },
+ {
+  "email": "rahul.arvesh@example.com",
+  "role": "lender",
+  "merchant": null,
+  "lender": "arvesh",
+  "name": "Rahul Mehta"
+ },
+ {
+  "email": "anjali.tarani@example.com",
+  "role": "lender",
+  "merchant": null,
+  "lender": "tarani",
+  "name": "Anjali Rao"
+ },
+ {
+  "email": "suresh.navyug@example.com",
+  "role": "lender",
+  "merchant": null,
+  "lender": "navyug",
+  "name": "Suresh Pillai"
+ },
+ {
+  "email": "farah.tejora@example.com",
+  "role": "lender",
+  "merchant": null,
+  "lender": "tejora",
+  "name": "Farah Khan"
+ },
+ {
+  "email": "vikram.mitavya@example.com",
+  "role": "lender",
+  "merchant": null,
+  "lender": "mitavya",
+  "name": "Vikram Joshi"
+ },
+ {
+  "email": "meera.paytm@example.com",
+  "role": "admin",
+  "merchant": null,
+  "lender": null,
+  "name": "Meera Iyer"
+ }
+]

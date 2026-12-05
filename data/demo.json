@@ -1,0 +1,2400 @@
+{
+ "lenders": [
+  {
+   "id": "tarani",
+   "name": "Tarani Bank",
+   "kind": "Bank",
+   "minBand": "A",
+   "minAmount": 10000,
+   "maxAmount": 1000000,
+   "ratePct": 16,
+   "feePct": 1,
+   "months": 12,
+   "modes": [
+    "daily"
+   ],
+   "grievance": "grievance@taranibank.example"
+  },
+  {
+   "id": "arvesh",
+   "name": "Arvesh Finance",
+   "kind": "NBFC",
+   "minBand": "B",
+   "minAmount": 10000,
+   "maxAmount": 500000,
+   "ratePct": 20,
+   "feePct": 1.5,
+   "months": 9,
+   "modes": [
+    "daily",
+    "weekly"
+   ],
+   "grievance": "grievance@arveshfinance.example"
+  },
+  {
+   "id": "navyug",
+   "name": "Navyug Small Finance Bank",
+   "kind": "Small finance bank",
+   "minBand": "B",
+   "minAmount": 100000,
+   "maxAmount": 1000000,
+   "ratePct": 22,
+   "feePct": 2,
+   "months": 12,
+   "modes": [
+    "weekly"
+   ],
+   "grievance": "grievance@navyugsfb.example"
+  },
+  {
+   "id": "tejora",
+   "name": "Tejora Finance",
+   "kind": "NBFC",
+   "minBand": "B",
+   "minAmount": 10000,
+   "maxAmount": 50000,
+   "ratePct": 18,
+   "feePct": 3,
+   "months": 6,
+   "modes": [
+    "daily"
+   ],
+   "grievance": "grievance@tejorafinance.example"
+  },
+  {
+   "id": "mitavya",
+   "name": "Mitavya Finance",
+   "kind": "NBFC",
+   "minBand": "C",
+   "minAmount": 10000,
+   "maxAmount": 150000,
+   "ratePct": 24,
+   "feePct": 2,
+   "months": 6,
+   "modes": [
+    "daily"
+   ],
+   "grievance": "grievance@mitavyafinance.example"
+  }
+ ],
+ "cuts": {
+  "kirana": [
+   23,
+   48
+  ],
+  "pharmacy": [
+   18,
+   42
+  ],
+  "wholesale": [
+   8,
+   13
+  ]
+ },
+ "merchants": [
+  {
+   "id": "sunita",
+   "owner": "Sunita Patil",
+   "shop": "Sunita General Stores",
+   "segment": "kirana",
+   "area": "Andheri",
+   "paytmSince": "March 2023",
+   "years": 6,
+   "need": 40000,
+   "purpose": "Diwali stock",
+   "language": "Hindi",
+   "existingLoan": null,
+   "registration": "Udyam",
+   "bureau": "Record found, no active loans",
+   "womenLed": true,
+   "weeks": [
+    {
+     "week": "2025-12-01",
+     "sales": 16724,
+     "zeroDays": 1,
+     "payers": 55,
+     "txns": 105
+    },
+    {
+     "week": "2025-12-08",
+     "sales": 15786,
+     "zeroDays": 0,
+     "payers": 66,
+     "txns": 99
+    },
+    {
+     "week": "2025-12-15",
+     "sales": 16529,
+     "zeroDays": 0,
+     "payers": 56,
+     "txns": 103
+    },
+    {
+     "week": "2025-12-22",
+     "sales": 17354,
+     "zeroDays": 1,
+     "payers": 61,
+     "txns": 108
+    },
+    {
+     "week": "2025-12-29",
+     "sales": 16952,
+     "zeroDays": 0,
+     "payers": 63,
+     "txns": 106
+    },
+    {
+     "week": "2026-01-05",
+     "sales": 16821,
+     "zeroDays": 0,
+     "payers": 49,
+     "txns": 105
+    },
+    {
+     "week": "2026-01-12",
+     "sales": 17696,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 111
+    },
+    {
+     "week": "2026-01-19",
+     "sales": 17886,
+     "zeroDays": 0,
+     "payers": 64,
+     "txns": 112
+    },
+    {
+     "week": "2026-01-26",
+     "sales": 20177,
+     "zeroDays": 0,
+     "payers": 65,
+     "txns": 126
+    },
+    {
+     "week": "2026-02-02",
+     "sales": 17854,
+     "zeroDays": 0,
+     "payers": 63,
+     "txns": 112
+    },
+    {
+     "week": "2026-02-09",
+     "sales": 18154,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 113
+    },
+    {
+     "week": "2026-02-16",
+     "sales": 18108,
+     "zeroDays": 1,
+     "payers": 57,
+     "txns": 113
+    },
+    {
+     "week": "2026-02-23",
+     "sales": 17145,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 107
+    },
+    {
+     "week": "2026-03-02",
+     "sales": 16769,
+     "zeroDays": 0,
+     "payers": 66,
+     "txns": 105
+    },
+    {
+     "week": "2026-03-09",
+     "sales": 16702,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 104
+    },
+    {
+     "week": "2026-03-16",
+     "sales": 20461,
+     "zeroDays": 0,
+     "payers": 60,
+     "txns": 128
+    },
+    {
+     "week": "2026-03-23",
+     "sales": 15029,
+     "zeroDays": 0,
+     "payers": 70,
+     "txns": 94
+    },
+    {
+     "week": "2026-03-30",
+     "sales": 17558,
+     "zeroDays": 0,
+     "payers": 66,
+     "txns": 110
+    },
+    {
+     "week": "2026-04-06",
+     "sales": 16127,
+     "zeroDays": 0,
+     "payers": 61,
+     "txns": 101
+    },
+    {
+     "week": "2026-04-13",
+     "sales": 17735,
+     "zeroDays": 0,
+     "payers": 60,
+     "txns": 111
+    },
+    {
+     "week": "2026-04-20",
+     "sales": 15729,
+     "zeroDays": 0,
+     "payers": 58,
+     "txns": 98
+    },
+    {
+     "week": "2026-04-27",
+     "sales": 18791,
+     "zeroDays": 0,
+     "payers": 68,
+     "txns": 117
+    },
+    {
+     "week": "2026-05-04",
+     "sales": 17518,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 109
+    },
+    {
+     "week": "2026-05-11",
+     "sales": 20044,
+     "zeroDays": 0,
+     "payers": 66,
+     "txns": 125
+    },
+    {
+     "week": "2026-05-18",
+     "sales": 17644,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 110
+    },
+    {
+     "week": "2026-05-25",
+     "sales": 20153,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 126
+    },
+    {
+     "week": "2026-06-01",
+     "sales": 17671,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 110
+    },
+    {
+     "week": "2026-06-08",
+     "sales": 19550,
+     "zeroDays": 0,
+     "payers": 64,
+     "txns": 122
+    },
+    {
+     "week": "2026-06-15",
+     "sales": 16670,
+     "zeroDays": 0,
+     "payers": 61,
+     "txns": 104
+    },
+    {
+     "week": "2026-06-22",
+     "sales": 18013,
+     "zeroDays": 0,
+     "payers": 60,
+     "txns": 113
+    },
+    {
+     "week": "2026-06-29",
+     "sales": 16394,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 102
+    },
+    {
+     "week": "2026-07-06",
+     "sales": 17428,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 109
+    },
+    {
+     "week": "2026-07-13",
+     "sales": 17934,
+     "zeroDays": 0,
+     "payers": 67,
+     "txns": 112
+    },
+    {
+     "week": "2026-07-20",
+     "sales": 18380,
+     "zeroDays": 0,
+     "payers": 58,
+     "txns": 115
+    },
+    {
+     "week": "2026-07-27",
+     "sales": 18204,
+     "zeroDays": 1,
+     "payers": 54,
+     "txns": 114
+    },
+    {
+     "week": "2026-08-03",
+     "sales": 18170,
+     "zeroDays": 0,
+     "payers": 55,
+     "txns": 114
+    },
+    {
+     "week": "2026-08-10",
+     "sales": 20396,
+     "zeroDays": 0,
+     "payers": 76,
+     "txns": 127
+    },
+    {
+     "week": "2026-08-17",
+     "sales": 18584,
+     "zeroDays": 1,
+     "payers": 64,
+     "txns": 116
+    },
+    {
+     "week": "2026-08-24",
+     "sales": 18571,
+     "zeroDays": 0,
+     "payers": 51,
+     "txns": 116
+    },
+    {
+     "week": "2026-08-31",
+     "sales": 16756,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 105
+    },
+    {
+     "week": "2026-09-07",
+     "sales": 20007,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 125
+    },
+    {
+     "week": "2026-09-14",
+     "sales": 15926,
+     "zeroDays": 0,
+     "payers": 60,
+     "txns": 100
+    },
+    {
+     "week": "2026-09-21",
+     "sales": 21836,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 136
+    },
+    {
+     "week": "2026-09-28",
+     "sales": 19855,
+     "zeroDays": 0,
+     "payers": 61,
+     "txns": 124
+    },
+    {
+     "week": "2026-10-05",
+     "sales": 18702,
+     "zeroDays": 0,
+     "payers": 60,
+     "txns": 117
+    },
+    {
+     "week": "2026-10-12",
+     "sales": 22880,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 143
+    },
+    {
+     "week": "2026-10-19",
+     "sales": 22587,
+     "zeroDays": 0,
+     "payers": 61,
+     "txns": 141
+    },
+    {
+     "week": "2026-10-26",
+     "sales": 22391,
+     "zeroDays": 0,
+     "payers": 68,
+     "txns": 140
+    },
+    {
+     "week": "2026-11-02",
+     "sales": 22624,
+     "zeroDays": 0,
+     "payers": 64,
+     "txns": 141
+    },
+    {
+     "week": "2026-11-09",
+     "sales": 22820,
+     "zeroDays": 0,
+     "payers": 61,
+     "txns": 143
+    },
+    {
+     "week": "2026-11-16",
+     "sales": 21804,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 136
+    },
+    {
+     "week": "2026-11-23",
+     "sales": 18401,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 115
+    }
+   ],
+   "seed": 3
+  },
+  {
+   "id": "imran",
+   "owner": "Imran Shaikh",
+   "shop": "Imran Medical",
+   "segment": "pharmacy",
+   "area": "Kurla",
+   "paytmSince": "December 2024",
+   "years": 4,
+   "need": 60000,
+   "purpose": "New medicine stock",
+   "language": "Hindi",
+   "existingLoan": {
+    "what": "Bank business loan",
+    "amount": 30000,
+    "monthly": 1500
+   },
+   "registration": "GST (voluntary)",
+   "bureau": "Record found, 1 active loan",
+   "womenLed": false,
+   "weeks": [
+    {
+     "week": "2025-12-01",
+     "sales": 8035,
+     "zeroDays": 1,
+     "payers": 33,
+     "txns": 50
+    },
+    {
+     "week": "2025-12-08",
+     "sales": 9404,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 59
+    },
+    {
+     "week": "2025-12-15",
+     "sales": 9854,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 62
+    },
+    {
+     "week": "2025-12-22",
+     "sales": 10542,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 66
+    },
+    {
+     "week": "2025-12-29",
+     "sales": 10305,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 64
+    },
+    {
+     "week": "2026-01-05",
+     "sales": 9867,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 62
+    },
+    {
+     "week": "2026-01-12",
+     "sales": 9730,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 61
+    },
+    {
+     "week": "2026-01-19",
+     "sales": 10328,
+     "zeroDays": 0,
+     "payers": 26,
+     "txns": 65
+    },
+    {
+     "week": "2026-01-26",
+     "sales": 11218,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 70
+    },
+    {
+     "week": "2026-02-02",
+     "sales": 9870,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 62
+    },
+    {
+     "week": "2026-02-09",
+     "sales": 9873,
+     "zeroDays": 0,
+     "payers": 32,
+     "txns": 62
+    },
+    {
+     "week": "2026-02-16",
+     "sales": 10177,
+     "zeroDays": 1,
+     "payers": 29,
+     "txns": 64
+    },
+    {
+     "week": "2026-02-23",
+     "sales": 10404,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 65
+    },
+    {
+     "week": "2026-03-02",
+     "sales": 9741,
+     "zeroDays": 1,
+     "payers": 31,
+     "txns": 61
+    },
+    {
+     "week": "2026-03-09",
+     "sales": 10062,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 63
+    },
+    {
+     "week": "2026-03-16",
+     "sales": 11647,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 73
+    },
+    {
+     "week": "2026-03-23",
+     "sales": 9653,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 60
+    },
+    {
+     "week": "2026-03-30",
+     "sales": 10632,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 66
+    },
+    {
+     "week": "2026-04-06",
+     "sales": 10440,
+     "zeroDays": 1,
+     "payers": 32,
+     "txns": 65
+    },
+    {
+     "week": "2026-04-13",
+     "sales": 11253,
+     "zeroDays": 0,
+     "payers": 32,
+     "txns": 70
+    },
+    {
+     "week": "2026-04-20",
+     "sales": 11036,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 69
+    },
+    {
+     "week": "2026-04-27",
+     "sales": 11989,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 75
+    },
+    {
+     "week": "2026-05-04",
+     "sales": 11791,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 74
+    },
+    {
+     "week": "2026-05-11",
+     "sales": 11273,
+     "zeroDays": 0,
+     "payers": 28,
+     "txns": 70
+    },
+    {
+     "week": "2026-05-18",
+     "sales": 12725,
+     "zeroDays": 0,
+     "payers": 32,
+     "txns": 80
+    },
+    {
+     "week": "2026-05-25",
+     "sales": 10948,
+     "zeroDays": 0,
+     "payers": 28,
+     "txns": 68
+    },
+    {
+     "week": "2026-06-01",
+     "sales": 11994,
+     "zeroDays": 0,
+     "payers": 25,
+     "txns": 75
+    },
+    {
+     "week": "2026-06-08",
+     "sales": 10836,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 68
+    },
+    {
+     "week": "2026-06-15",
+     "sales": 10467,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 65
+    },
+    {
+     "week": "2026-06-22",
+     "sales": 11918,
+     "zeroDays": 1,
+     "payers": 28,
+     "txns": 74
+    },
+    {
+     "week": "2026-06-29",
+     "sales": 14173,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 89
+    },
+    {
+     "week": "2026-07-06",
+     "sales": 11333,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 71
+    },
+    {
+     "week": "2026-07-13",
+     "sales": 12837,
+     "zeroDays": 0,
+     "payers": 34,
+     "txns": 80
+    },
+    {
+     "week": "2026-07-20",
+     "sales": 12397,
+     "zeroDays": 0,
+     "payers": 28,
+     "txns": 77
+    },
+    {
+     "week": "2026-07-27",
+     "sales": 12962,
+     "zeroDays": 1,
+     "payers": 30,
+     "txns": 81
+    },
+    {
+     "week": "2026-08-03",
+     "sales": 12482,
+     "zeroDays": 1,
+     "payers": 33,
+     "txns": 78
+    },
+    {
+     "week": "2026-08-10",
+     "sales": 12590,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 79
+    },
+    {
+     "week": "2026-08-17",
+     "sales": 12054,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 75
+    },
+    {
+     "week": "2026-08-24",
+     "sales": 14751,
+     "zeroDays": 0,
+     "payers": 28,
+     "txns": 92
+    },
+    {
+     "week": "2026-08-31",
+     "sales": 13468,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 84
+    },
+    {
+     "week": "2026-09-07",
+     "sales": 13372,
+     "zeroDays": 0,
+     "payers": 28,
+     "txns": 84
+    },
+    {
+     "week": "2026-09-14",
+     "sales": 13339,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 83
+    },
+    {
+     "week": "2026-09-21",
+     "sales": 12301,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 77
+    },
+    {
+     "week": "2026-09-28",
+     "sales": 12888,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 81
+    },
+    {
+     "week": "2026-10-05",
+     "sales": 13222,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 83
+    },
+    {
+     "week": "2026-10-12",
+     "sales": 13341,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 83
+    },
+    {
+     "week": "2026-10-19",
+     "sales": 12580,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 79
+    },
+    {
+     "week": "2026-10-26",
+     "sales": 12336,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 77
+    },
+    {
+     "week": "2026-11-02",
+     "sales": 12090,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 76
+    },
+    {
+     "week": "2026-11-09",
+     "sales": 11048,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 69
+    },
+    {
+     "week": "2026-11-16",
+     "sales": 13656,
+     "zeroDays": 0,
+     "payers": 26,
+     "txns": 85
+    },
+    {
+     "week": "2026-11-23",
+     "sales": 12766,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 80
+    }
+   ],
+   "seed": 6
+  },
+  {
+   "id": "mousumi",
+   "owner": "Mousumi Das",
+   "shop": "Mousumi Stores",
+   "segment": "kirana",
+   "area": "Navi Mumbai",
+   "paytmSince": "August 2026",
+   "years": 8,
+   "need": 25000,
+   "purpose": "New fridge",
+   "language": "Bengali",
+   "existingLoan": null,
+   "registration": "Not yet",
+   "bureau": "No record, new to credit",
+   "womenLed": true,
+   "bankWeeks": [
+    {
+     "week": "2025-12-01",
+     "sales": 9499,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2025-12-08",
+     "sales": 8783,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2025-12-15",
+     "sales": 10700,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2025-12-22",
+     "sales": 12209,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2025-12-29",
+     "sales": 7909,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-01-05",
+     "sales": 8760,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-01-12",
+     "sales": 9298,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-01-19",
+     "sales": 7678,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-01-26",
+     "sales": 9204,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-02-02",
+     "sales": 10363,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-02-09",
+     "sales": 11005,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-02-16",
+     "sales": 8977,
+     "zeroDays": 1,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-02-23",
+     "sales": 8921,
+     "zeroDays": 1,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-03-02",
+     "sales": 12354,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-03-09",
+     "sales": 10637,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-03-16",
+     "sales": 11392,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-03-23",
+     "sales": 11514,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-03-30",
+     "sales": 8476,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-04-06",
+     "sales": 13222,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-04-13",
+     "sales": 8897,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-04-20",
+     "sales": 10814,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-04-27",
+     "sales": 10722,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-05-04",
+     "sales": 8794,
+     "zeroDays": 1,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-05-11",
+     "sales": 12563,
+     "zeroDays": 1,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-05-18",
+     "sales": 8243,
+     "zeroDays": 1,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-05-25",
+     "sales": 10556,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-06-01",
+     "sales": 8042,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-06-08",
+     "sales": 10049,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-06-15",
+     "sales": 11449,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-06-22",
+     "sales": 9477,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-06-29",
+     "sales": 12251,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-07-06",
+     "sales": 13219,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-07-13",
+     "sales": 8871,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-07-20",
+     "sales": 10769,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    },
+    {
+     "week": "2026-07-27",
+     "sales": 9931,
+     "zeroDays": 0,
+     "payers": null,
+     "source": "bank"
+    }
+   ],
+   "weeks": [
+    {
+     "week": "2026-08-03",
+     "sales": 13174,
+     "zeroDays": 0,
+     "payers": 32,
+     "txns": 82
+    },
+    {
+     "week": "2026-08-10",
+     "sales": 11362,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 71
+    },
+    {
+     "week": "2026-08-17",
+     "sales": 11521,
+     "zeroDays": 0,
+     "payers": 36,
+     "txns": 72
+    },
+    {
+     "week": "2026-08-24",
+     "sales": 11739,
+     "zeroDays": 0,
+     "payers": 37,
+     "txns": 73
+    },
+    {
+     "week": "2026-08-31",
+     "sales": 12129,
+     "zeroDays": 1,
+     "payers": 33,
+     "txns": 76
+    },
+    {
+     "week": "2026-09-07",
+     "sales": 12242,
+     "zeroDays": 0,
+     "payers": 32,
+     "txns": 77
+    },
+    {
+     "week": "2026-09-14",
+     "sales": 10940,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 68
+    },
+    {
+     "week": "2026-09-21",
+     "sales": 11898,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 74
+    },
+    {
+     "week": "2026-09-28",
+     "sales": 6614,
+     "zeroDays": 0,
+     "payers": 37,
+     "txns": 41
+    },
+    {
+     "week": "2026-10-05",
+     "sales": 10075,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 63
+    },
+    {
+     "week": "2026-10-12",
+     "sales": 8909,
+     "zeroDays": 1,
+     "payers": 34,
+     "txns": 56
+    },
+    {
+     "week": "2026-10-19",
+     "sales": 10107,
+     "zeroDays": 1,
+     "payers": 39,
+     "txns": 63
+    },
+    {
+     "week": "2026-10-26",
+     "sales": 11022,
+     "zeroDays": 1,
+     "payers": 39,
+     "txns": 69
+    },
+    {
+     "week": "2026-11-02",
+     "sales": 9504,
+     "zeroDays": 0,
+     "payers": 36,
+     "txns": 59
+    },
+    {
+     "week": "2026-11-09",
+     "sales": 13727,
+     "zeroDays": 0,
+     "payers": 35,
+     "txns": 86
+    },
+    {
+     "week": "2026-11-16",
+     "sales": 9912,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 62
+    },
+    {
+     "week": "2026-11-23",
+     "sales": 9574,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 60
+    }
+   ],
+   "seed": 1
+  },
+  {
+   "id": "dinesh",
+   "owner": "Dinesh Jain",
+   "shop": "Jain Traders",
+   "segment": "wholesale",
+   "area": "Bhiwandi",
+   "paytmSince": "June 2022",
+   "years": 9,
+   "need": 150000,
+   "purpose": "Bulk festive stock",
+   "language": "Hindi",
+   "existingLoan": null,
+   "registration": "GST (required, over Rs 40 lakh)",
+   "bureau": "Record found, no active loans",
+   "womenLed": false,
+   "weeks": [
+    {
+     "week": "2025-12-01",
+     "sales": 41554,
+     "zeroDays": 1,
+     "payers": 15,
+     "txns": 17
+    },
+    {
+     "week": "2025-12-08",
+     "sales": 69271,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 29
+    },
+    {
+     "week": "2025-12-15",
+     "sales": 42654,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 18
+    },
+    {
+     "week": "2025-12-22",
+     "sales": 148003,
+     "zeroDays": 1,
+     "payers": 13,
+     "txns": 62
+    },
+    {
+     "week": "2025-12-29",
+     "sales": 44617,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 19
+    },
+    {
+     "week": "2026-01-05",
+     "sales": 71421,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 30
+    },
+    {
+     "week": "2026-01-12",
+     "sales": 51236,
+     "zeroDays": 0,
+     "payers": 18,
+     "txns": 21
+    },
+    {
+     "week": "2026-01-19",
+     "sales": 157454,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 66
+    },
+    {
+     "week": "2026-01-26",
+     "sales": 45775,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 19
+    },
+    {
+     "week": "2026-02-02",
+     "sales": 72253,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 30
+    },
+    {
+     "week": "2026-02-09",
+     "sales": 43036,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 18
+    },
+    {
+     "week": "2026-02-16",
+     "sales": 147035,
+     "zeroDays": 1,
+     "payers": 18,
+     "txns": 61
+    },
+    {
+     "week": "2026-02-23",
+     "sales": 41813,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 17
+    },
+    {
+     "week": "2026-03-02",
+     "sales": 82121,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 34
+    },
+    {
+     "week": "2026-03-09",
+     "sales": 37299,
+     "zeroDays": 1,
+     "payers": 19,
+     "txns": 16
+    },
+    {
+     "week": "2026-03-16",
+     "sales": 154197,
+     "zeroDays": 0,
+     "payers": 18,
+     "txns": 64
+    },
+    {
+     "week": "2026-03-23",
+     "sales": 40209,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 17
+    },
+    {
+     "week": "2026-03-30",
+     "sales": 70451,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 29
+    },
+    {
+     "week": "2026-04-06",
+     "sales": 39112,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 16
+    },
+    {
+     "week": "2026-04-13",
+     "sales": 165512,
+     "zeroDays": 0,
+     "payers": 18,
+     "txns": 69
+    },
+    {
+     "week": "2026-04-20",
+     "sales": 43865,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 18
+    },
+    {
+     "week": "2026-04-27",
+     "sales": 80123,
+     "zeroDays": 0,
+     "payers": 18,
+     "txns": 33
+    },
+    {
+     "week": "2026-05-04",
+     "sales": 44170,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 18
+    },
+    {
+     "week": "2026-05-11",
+     "sales": 178009,
+     "zeroDays": 0,
+     "payers": 15,
+     "txns": 74
+    },
+    {
+     "week": "2026-05-18",
+     "sales": 44208,
+     "zeroDays": 0,
+     "payers": 15,
+     "txns": 18
+    },
+    {
+     "week": "2026-05-25",
+     "sales": 77923,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 32
+    },
+    {
+     "week": "2026-06-01",
+     "sales": 41501,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 17
+    },
+    {
+     "week": "2026-06-08",
+     "sales": 157749,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 66
+    },
+    {
+     "week": "2026-06-15",
+     "sales": 40730,
+     "zeroDays": 1,
+     "payers": 17,
+     "txns": 17
+    },
+    {
+     "week": "2026-06-22",
+     "sales": 68839,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 29
+    },
+    {
+     "week": "2026-06-29",
+     "sales": 44810,
+     "zeroDays": 0,
+     "payers": 18,
+     "txns": 19
+    },
+    {
+     "week": "2026-07-06",
+     "sales": 160951,
+     "zeroDays": 1,
+     "payers": 16,
+     "txns": 67
+    },
+    {
+     "week": "2026-07-13",
+     "sales": 45500,
+     "zeroDays": 0,
+     "payers": 15,
+     "txns": 19
+    },
+    {
+     "week": "2026-07-20",
+     "sales": 71869,
+     "zeroDays": 0,
+     "payers": 15,
+     "txns": 30
+    },
+    {
+     "week": "2026-07-27",
+     "sales": 51316,
+     "zeroDays": 1,
+     "payers": 21,
+     "txns": 21
+    },
+    {
+     "week": "2026-08-03",
+     "sales": 162622,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 68
+    },
+    {
+     "week": "2026-08-10",
+     "sales": 46413,
+     "zeroDays": 0,
+     "payers": 14,
+     "txns": 19
+    },
+    {
+     "week": "2026-08-17",
+     "sales": 65795,
+     "zeroDays": 1,
+     "payers": 17,
+     "txns": 27
+    },
+    {
+     "week": "2026-08-24",
+     "sales": 50210,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 21
+    },
+    {
+     "week": "2026-08-31",
+     "sales": 137594,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 57
+    },
+    {
+     "week": "2026-09-07",
+     "sales": 55052,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 23
+    },
+    {
+     "week": "2026-09-14",
+     "sales": 78778,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 33
+    },
+    {
+     "week": "2026-09-21",
+     "sales": 46665,
+     "zeroDays": 0,
+     "payers": 16,
+     "txns": 19
+    },
+    {
+     "week": "2026-09-28",
+     "sales": 163757,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 68
+    },
+    {
+     "week": "2026-10-05",
+     "sales": 46131,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 19
+    },
+    {
+     "week": "2026-10-12",
+     "sales": 72340,
+     "zeroDays": 0,
+     "payers": 18,
+     "txns": 30
+    },
+    {
+     "week": "2026-10-19",
+     "sales": 46181,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 19
+    },
+    {
+     "week": "2026-10-26",
+     "sales": 163071,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 68
+    },
+    {
+     "week": "2026-11-02",
+     "sales": 44358,
+     "zeroDays": 0,
+     "payers": 15,
+     "txns": 18
+    },
+    {
+     "week": "2026-11-09",
+     "sales": 72441,
+     "zeroDays": 1,
+     "payers": 17,
+     "txns": 30
+    },
+    {
+     "week": "2026-11-16",
+     "sales": 44622,
+     "zeroDays": 0,
+     "payers": 17,
+     "txns": 19
+    },
+    {
+     "week": "2026-11-23",
+     "sales": 187382,
+     "zeroDays": 0,
+     "payers": 15,
+     "txns": 78
+    }
+   ],
+   "seed": 3
+  },
+  {
+   "id": "prakash",
+   "owner": "Prakash Shetty",
+   "shop": "Shetty Provision Stores",
+   "segment": "kirana",
+   "area": "Dadar",
+   "paytmSince": "December 2025",
+   "years": 10,
+   "need": 75000,
+   "purpose": "Shop shelving",
+   "language": "Marathi",
+   "existingLoan": null,
+   "registration": "Udyam",
+   "bureau": "Record found, no active loans",
+   "womenLed": false,
+   "weeks": [
+    {
+     "week": "2025-12-01",
+     "sales": 16570,
+     "zeroDays": 0,
+     "payers": 56,
+     "txns": 104
+    },
+    {
+     "week": "2025-12-08",
+     "sales": 12206,
+     "zeroDays": 1,
+     "payers": 64,
+     "txns": 76
+    },
+    {
+     "week": "2025-12-15",
+     "sales": 16251,
+     "zeroDays": 0,
+     "payers": 54,
+     "txns": 102
+    },
+    {
+     "week": "2025-12-22",
+     "sales": 14845,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 93
+    },
+    {
+     "week": "2025-12-29",
+     "sales": 15859,
+     "zeroDays": 0,
+     "payers": 67,
+     "txns": 99
+    },
+    {
+     "week": "2026-01-05",
+     "sales": 12043,
+     "zeroDays": 1,
+     "payers": 60,
+     "txns": 75
+    },
+    {
+     "week": "2026-01-12",
+     "sales": 15948,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 100
+    },
+    {
+     "week": "2026-01-19",
+     "sales": 15590,
+     "zeroDays": 0,
+     "payers": 66,
+     "txns": 97
+    },
+    {
+     "week": "2026-01-26",
+     "sales": 13929,
+     "zeroDays": 0,
+     "payers": 64,
+     "txns": 87
+    },
+    {
+     "week": "2026-02-02",
+     "sales": 16791,
+     "zeroDays": 1,
+     "payers": 62,
+     "txns": 105
+    },
+    {
+     "week": "2026-02-09",
+     "sales": 16327,
+     "zeroDays": 0,
+     "payers": 55,
+     "txns": 102
+    },
+    {
+     "week": "2026-02-16",
+     "sales": 14759,
+     "zeroDays": 0,
+     "payers": 61,
+     "txns": 92
+    },
+    {
+     "week": "2026-02-23",
+     "sales": 14420,
+     "zeroDays": 0,
+     "payers": 56,
+     "txns": 90
+    },
+    {
+     "week": "2026-03-02",
+     "sales": 16219,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 101
+    },
+    {
+     "week": "2026-03-09",
+     "sales": 12594,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 79
+    },
+    {
+     "week": "2026-03-16",
+     "sales": 18404,
+     "zeroDays": 0,
+     "payers": 60,
+     "txns": 115
+    },
+    {
+     "week": "2026-03-23",
+     "sales": 18100,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 113
+    },
+    {
+     "week": "2026-03-30",
+     "sales": 14266,
+     "zeroDays": 0,
+     "payers": 60,
+     "txns": 89
+    },
+    {
+     "week": "2026-04-06",
+     "sales": 15985,
+     "zeroDays": 1,
+     "payers": 61,
+     "txns": 100
+    },
+    {
+     "week": "2026-04-13",
+     "sales": 16292,
+     "zeroDays": 1,
+     "payers": 63,
+     "txns": 102
+    },
+    {
+     "week": "2026-04-20",
+     "sales": 17468,
+     "zeroDays": 1,
+     "payers": 68,
+     "txns": 109
+    },
+    {
+     "week": "2026-04-27",
+     "sales": 15042,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 94
+    },
+    {
+     "week": "2026-05-04",
+     "sales": 13925,
+     "zeroDays": 0,
+     "payers": 60,
+     "txns": 87
+    },
+    {
+     "week": "2026-05-11",
+     "sales": 14586,
+     "zeroDays": 0,
+     "payers": 56,
+     "txns": 91
+    },
+    {
+     "week": "2026-05-18",
+     "sales": 17325,
+     "zeroDays": 0,
+     "payers": 61,
+     "txns": 108
+    },
+    {
+     "week": "2026-05-25",
+     "sales": 14849,
+     "zeroDays": 1,
+     "payers": 55,
+     "txns": 93
+    },
+    {
+     "week": "2026-06-01",
+     "sales": 16329,
+     "zeroDays": 0,
+     "payers": 61,
+     "txns": 102
+    },
+    {
+     "week": "2026-06-08",
+     "sales": 17550,
+     "zeroDays": 0,
+     "payers": 66,
+     "txns": 110
+    },
+    {
+     "week": "2026-06-15",
+     "sales": 16049,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 100
+    },
+    {
+     "week": "2026-06-22",
+     "sales": 13041,
+     "zeroDays": 0,
+     "payers": 63,
+     "txns": 82
+    },
+    {
+     "week": "2026-06-29",
+     "sales": 16471,
+     "zeroDays": 0,
+     "payers": 56,
+     "txns": 103
+    },
+    {
+     "week": "2026-07-06",
+     "sales": 15825,
+     "zeroDays": 1,
+     "payers": 61,
+     "txns": 99
+    },
+    {
+     "week": "2026-07-13",
+     "sales": 16734,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 105
+    },
+    {
+     "week": "2026-07-20",
+     "sales": 14946,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 93
+    },
+    {
+     "week": "2026-07-27",
+     "sales": 17820,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 111
+    },
+    {
+     "week": "2026-08-03",
+     "sales": 15613,
+     "zeroDays": 0,
+     "payers": 62,
+     "txns": 98
+    },
+    {
+     "week": "2026-08-10",
+     "sales": 15906,
+     "zeroDays": 0,
+     "payers": 58,
+     "txns": 99
+    },
+    {
+     "week": "2026-08-17",
+     "sales": 18825,
+     "zeroDays": 0,
+     "payers": 55,
+     "txns": 118
+    },
+    {
+     "week": "2026-08-24",
+     "sales": 17965,
+     "zeroDays": 0,
+     "payers": 53,
+     "txns": 112
+    },
+    {
+     "week": "2026-08-31",
+     "sales": 16507,
+     "zeroDays": 0,
+     "payers": 56,
+     "txns": 103
+    },
+    {
+     "week": "2026-09-07",
+     "sales": 17591,
+     "zeroDays": 0,
+     "payers": 58,
+     "txns": 110
+    },
+    {
+     "week": "2026-09-14",
+     "sales": 15834,
+     "zeroDays": 0,
+     "payers": 64,
+     "txns": 99
+    },
+    {
+     "week": "2026-09-21",
+     "sales": 18115,
+     "zeroDays": 0,
+     "payers": 58,
+     "txns": 113
+    },
+    {
+     "week": "2026-09-28",
+     "sales": 16701,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 104
+    },
+    {
+     "week": "2026-10-05",
+     "sales": 17591,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 110
+    },
+    {
+     "week": "2026-10-12",
+     "sales": 16845,
+     "zeroDays": 1,
+     "payers": 62,
+     "txns": 105
+    },
+    {
+     "week": "2026-10-19",
+     "sales": 18276,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 114
+    },
+    {
+     "week": "2026-10-26",
+     "sales": 16354,
+     "zeroDays": 0,
+     "payers": 52,
+     "txns": 102
+    },
+    {
+     "week": "2026-11-02",
+     "sales": 18234,
+     "zeroDays": 0,
+     "payers": 70,
+     "txns": 114
+    },
+    {
+     "week": "2026-11-09",
+     "sales": 19439,
+     "zeroDays": 0,
+     "payers": 59,
+     "txns": 121
+    },
+    {
+     "week": "2026-11-16",
+     "sales": 18546,
+     "zeroDays": 0,
+     "payers": 56,
+     "txns": 116
+    },
+    {
+     "week": "2026-11-23",
+     "sales": 16295,
+     "zeroDays": 0,
+     "payers": 57,
+     "txns": 102
+    }
+   ],
+   "seed": 25
+  },
+  {
+   "id": "kavita",
+   "owner": "Kavita Desai",
+   "shop": "Desai Pharmacy",
+   "segment": "pharmacy",
+   "area": "Chembur",
+   "paytmSince": "December 2025",
+   "years": 7,
+   "need": 55000,
+   "purpose": "Cold-storage stock",
+   "language": "English",
+   "existingLoan": null,
+   "registration": "Not yet",
+   "bureau": "No record, new to credit",
+   "womenLed": true,
+   "weeks": [
+    {
+     "week": "2025-12-01",
+     "sales": 13973,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 87
+    },
+    {
+     "week": "2025-12-08",
+     "sales": 14535,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 91
+    },
+    {
+     "week": "2025-12-15",
+     "sales": 15026,
+     "zeroDays": 1,
+     "payers": 30,
+     "txns": 94
+    },
+    {
+     "week": "2025-12-22",
+     "sales": 13275,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 83
+    },
+    {
+     "week": "2025-12-29",
+     "sales": 17024,
+     "zeroDays": 1,
+     "payers": 32,
+     "txns": 106
+    },
+    {
+     "week": "2026-01-05",
+     "sales": 14557,
+     "zeroDays": 1,
+     "payers": 30,
+     "txns": 91
+    },
+    {
+     "week": "2026-01-12",
+     "sales": 14753,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 92
+    },
+    {
+     "week": "2026-01-19",
+     "sales": 11950,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 75
+    },
+    {
+     "week": "2026-01-26",
+     "sales": 15484,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 97
+    },
+    {
+     "week": "2026-02-02",
+     "sales": 16584,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 104
+    },
+    {
+     "week": "2026-02-09",
+     "sales": 16225,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 101
+    },
+    {
+     "week": "2026-02-16",
+     "sales": 14593,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 91
+    },
+    {
+     "week": "2026-02-23",
+     "sales": 13763,
+     "zeroDays": 0,
+     "payers": 35,
+     "txns": 86
+    },
+    {
+     "week": "2026-03-02",
+     "sales": 16394,
+     "zeroDays": 1,
+     "payers": 31,
+     "txns": 102
+    },
+    {
+     "week": "2026-03-09",
+     "sales": 12046,
+     "zeroDays": 0,
+     "payers": 25,
+     "txns": 75
+    },
+    {
+     "week": "2026-03-16",
+     "sales": 16361,
+     "zeroDays": 1,
+     "payers": 28,
+     "txns": 102
+    },
+    {
+     "week": "2026-03-23",
+     "sales": 15857,
+     "zeroDays": 1,
+     "payers": 29,
+     "txns": 99
+    },
+    {
+     "week": "2026-03-30",
+     "sales": 15430,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 96
+    },
+    {
+     "week": "2026-04-06",
+     "sales": 14199,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 89
+    },
+    {
+     "week": "2026-04-13",
+     "sales": 15770,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 99
+    },
+    {
+     "week": "2026-04-20",
+     "sales": 15394,
+     "zeroDays": 0,
+     "payers": 32,
+     "txns": 96
+    },
+    {
+     "week": "2026-04-27",
+     "sales": 15404,
+     "zeroDays": 0,
+     "payers": 32,
+     "txns": 96
+    },
+    {
+     "week": "2026-05-04",
+     "sales": 13781,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 86
+    },
+    {
+     "week": "2026-05-11",
+     "sales": 12180,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 76
+    },
+    {
+     "week": "2026-05-18",
+     "sales": 12890,
+     "zeroDays": 1,
+     "payers": 32,
+     "txns": 81
+    },
+    {
+     "week": "2026-05-25",
+     "sales": 15391,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 96
+    },
+    {
+     "week": "2026-06-01",
+     "sales": 15480,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 97
+    },
+    {
+     "week": "2026-06-08",
+     "sales": 17041,
+     "zeroDays": 0,
+     "payers": 32,
+     "txns": 107
+    },
+    {
+     "week": "2026-06-15",
+     "sales": 14064,
+     "zeroDays": 1,
+     "payers": 27,
+     "txns": 88
+    },
+    {
+     "week": "2026-06-22",
+     "sales": 17314,
+     "zeroDays": 0,
+     "payers": 28,
+     "txns": 108
+    },
+    {
+     "week": "2026-06-29",
+     "sales": 16401,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 103
+    },
+    {
+     "week": "2026-07-06",
+     "sales": 14879,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 93
+    },
+    {
+     "week": "2026-07-13",
+     "sales": 13590,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 85
+    },
+    {
+     "week": "2026-07-20",
+     "sales": 15559,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 97
+    },
+    {
+     "week": "2026-07-27",
+     "sales": 17351,
+     "zeroDays": 0,
+     "payers": 34,
+     "txns": 108
+    },
+    {
+     "week": "2026-08-03",
+     "sales": 14483,
+     "zeroDays": 1,
+     "payers": 29,
+     "txns": 91
+    },
+    {
+     "week": "2026-08-10",
+     "sales": 18389,
+     "zeroDays": 0,
+     "payers": 26,
+     "txns": 115
+    },
+    {
+     "week": "2026-08-17",
+     "sales": 13649,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 85
+    },
+    {
+     "week": "2026-08-24",
+     "sales": 12726,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 80
+    },
+    {
+     "week": "2026-08-31",
+     "sales": 13444,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 84
+    },
+    {
+     "week": "2026-09-07",
+     "sales": 15396,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 96
+    },
+    {
+     "week": "2026-09-14",
+     "sales": 16044,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 100
+    },
+    {
+     "week": "2026-09-21",
+     "sales": 13809,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 86
+    },
+    {
+     "week": "2026-09-28",
+     "sales": 13800,
+     "zeroDays": 1,
+     "payers": 31,
+     "txns": 86
+    },
+    {
+     "week": "2026-10-05",
+     "sales": 18461,
+     "zeroDays": 0,
+     "payers": 30,
+     "txns": 115
+    },
+    {
+     "week": "2026-10-12",
+     "sales": 15387,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 96
+    },
+    {
+     "week": "2026-10-19",
+     "sales": 15386,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 96
+    },
+    {
+     "week": "2026-10-26",
+     "sales": 12099,
+     "zeroDays": 0,
+     "payers": 31,
+     "txns": 76
+    },
+    {
+     "week": "2026-11-02",
+     "sales": 16247,
+     "zeroDays": 0,
+     "payers": 27,
+     "txns": 102
+    },
+    {
+     "week": "2026-11-09",
+     "sales": 13951,
+     "zeroDays": 1,
+     "payers": 29,
+     "txns": 87
+    },
+    {
+     "week": "2026-11-16",
+     "sales": 16019,
+     "zeroDays": 0,
+     "payers": 33,
+     "txns": 100
+    },
+    {
+     "week": "2026-11-23",
+     "sales": 16194,
+     "zeroDays": 0,
+     "payers": 29,
+     "txns": 101
+    }
+   ],
+   "seed": 879
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+application_id,merchant_id,lender_id,amount_inr,requested_inr,lower_offer,repayment_mode,repayment_inr,apr_pct,total_cost_inr,consent_id,status,hours_before_setup
+APP-1001,imran,arvesh,50000,60000,true,daily,197,24.1,4611,CNS-7A21K,Cancelled in cooling-off,50
+APP-1002,prakash,arvesh,70000,75000,true,daily,275,24.1,6455,CNS-3QX9P,Submitted,48
+APP-1003,dinesh,arvesh,150000,150000,false,weekly,4149,24.1,14069,CNS-4WD8J,Submitted,26
+APP-1004,kavita,arvesh,55000,55000,false,daily,216,24.1,5072,CNS-5HD4W,Submitted,22
+APP-1005,sunita,tarani,40000,40000,false,daily,119,18.1,3694,CNS-6SU2T,Approved,40
+APP-1006,mousumi,mitavya,25000,25000,false,daily,146,32.3,2034,CNS-8MD3B,Approved,44

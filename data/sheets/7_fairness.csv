@@ -1,0 +1,8 @@
+dimension,group,merchants,eligible_pct,gap_pts,flagged
+segment,kirana,129,78,16,true
+segment,pharmacy,67,67,16,true
+segment,wholesale,54,83,16,true
+womenLed,Women-led,46,87,13,true
+womenLed,Others,204,74,13,true
+history,26+ weeks on Paytm,250,76,76,true
+history,"Under 26 weeks (thin file, before bank data)",50,0,76,true

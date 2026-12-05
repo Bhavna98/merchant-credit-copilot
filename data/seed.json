@@ -1,0 +1,645 @@
+{
+ "note": "Times are hours before the data is first loaded (ago).",
+ "applications": [
+  {
+   "id": "APP-1001",
+   "merchantId": "imran",
+   "lenderId": "arvesh",
+   "lender": "Arvesh Finance",
+   "amount": 50000,
+   "requested": 60000,
+   "lowered": true,
+   "mode": "daily",
+   "each": 197,
+   "repayment": "Rs 197 a day",
+   "apr": 24.1,
+   "totalCost": 4611,
+   "consentId": "CNS-7A21K",
+   "status": "Cancelled in cooling-off",
+   "ago": 50,
+   "history": [
+    {
+     "ago": 45,
+     "title": "Cancelled by you in cooling-off",
+     "text": "No fee or penalty",
+     "by": "imran",
+     "byName": "",
+     "toMerchant": true
+    }
+   ],
+   "snapshot": {
+    "who": "Imran Shaikh",
+    "shop": "Imran Medical",
+    "segment": "pharmacy",
+    "area": "Kurla",
+    "years": 4,
+    "registration": "GST (voluntary)",
+    "bureau": "Record found, 1 active loan",
+    "ownData": false,
+    "score": 67,
+    "band": "B",
+    "parts": [
+     [
+      "Sales level",
+      12,
+      25
+     ],
+     [
+      "Growth",
+      17,
+      20
+     ],
+     [
+      "Stability",
+      18,
+      25
+     ],
+     [
+      "Trading gaps",
+      10,
+      15
+     ],
+     [
+      "Customer diversity",
+      10,
+      15
+     ]
+    ],
+    "monthly": 50000,
+    "weeks": 52,
+    "zeroShare": 0.019230769230769232,
+    "weakWeek": 10000,
+    "uneven": false,
+    "usedBankData": false,
+    "existingMonthly": 1500,
+    "loans": "Rs 1,500 a month (bank business loan)",
+    "room": {
+     "share": 0.15,
+     "daily": 197,
+     "weekly": 1381,
+     "binding": "average"
+    }
+   }
+  },
+  {
+   "id": "APP-1002",
+   "merchantId": "prakash",
+   "lenderId": "arvesh",
+   "lender": "Arvesh Finance",
+   "amount": 70000,
+   "requested": 75000,
+   "lowered": true,
+   "mode": "daily",
+   "each": 275,
+   "repayment": "Rs 275 a day",
+   "apr": 24.1,
+   "totalCost": 6455,
+   "consentId": "CNS-3QX9P",
+   "status": "Submitted",
+   "ago": 48,
+   "history": [],
+   "snapshot": {
+    "who": "Prakash Shetty",
+    "shop": "Shetty Provision Stores",
+    "segment": "kirana",
+    "area": "Dadar",
+    "years": 10,
+    "registration": "Udyam",
+    "bureau": "Record found, no active loans",
+    "ownData": false,
+    "score": 73,
+    "band": "B",
+    "parts": [
+     [
+      "Sales level",
+      18,
+      25
+     ],
+     [
+      "Growth",
+      12,
+      20
+     ],
+     [
+      "Stability",
+      18,
+      25
+     ],
+     [
+      "Trading gaps",
+      10,
+      15
+     ],
+     [
+      "Customer diversity",
+      15,
+      15
+     ]
+    ],
+    "monthly": 70000,
+    "weeks": 52,
+    "zeroShare": 0.024725274725274724,
+    "weakWeek": 15000,
+    "uneven": false,
+    "usedBankData": false,
+    "existingMonthly": 0,
+    "loans": "None declared",
+    "room": {
+     "share": 0.12,
+     "daily": 276,
+     "weekly": 1933,
+     "binding": "average"
+    }
+   }
+  },
+  {
+   "id": "APP-1003",
+   "merchantId": "dinesh",
+   "lenderId": "arvesh",
+   "lender": "Arvesh Finance",
+   "amount": 150000,
+   "requested": 150000,
+   "lowered": false,
+   "mode": "weekly",
+   "each": 4149,
+   "repayment": "Rs 4,149 a week",
+   "apr": 24.1,
+   "totalCost": 14069,
+   "consentId": "CNS-4WD8J",
+   "status": "Submitted",
+   "ago": 26,
+   "history": [],
+   "snapshot": {
+    "who": "Dinesh Jain",
+    "shop": "Jain Traders",
+    "segment": "wholesale",
+    "area": "Bhiwandi",
+    "years": 9,
+    "registration": "GST (required, over Rs 40 lakh)",
+    "bureau": "Record found, no active loans",
+    "ownData": false,
+    "score": 65,
+    "band": "B",
+    "parts": [
+     [
+      "Sales level",
+      25,
+      25
+     ],
+     [
+      "Growth",
+      12,
+      20
+     ],
+     [
+      "Stability",
+      3,
+      25
+     ],
+     [
+      "Trading gaps",
+      10,
+      15
+     ],
+     [
+      "Customer diversity",
+      15,
+      15
+     ]
+    ],
+    "monthly": 350000,
+    "weeks": 52,
+    "zeroShare": 0.024725274725274724,
+    "weakWeek": 45000,
+    "uneven": true,
+    "usedBankData": false,
+    "existingMonthly": 0,
+    "loans": "None declared",
+    "room": {
+     "share": 0.08,
+     "daily": 921,
+     "weekly": 6444,
+     "binding": "average"
+    }
+   }
+  },
+  {
+   "id": "APP-1004",
+   "merchantId": "kavita",
+   "lenderId": "arvesh",
+   "lender": "Arvesh Finance",
+   "amount": 55000,
+   "requested": 55000,
+   "lowered": false,
+   "mode": "daily",
+   "each": 216,
+   "repayment": "Rs 216 a day",
+   "apr": 24.1,
+   "totalCost": 5072,
+   "consentId": "CNS-5HD4W",
+   "status": "Submitted",
+   "ago": 22,
+   "history": [],
+   "snapshot": {
+    "who": "Kavita Desai",
+    "shop": "Desai Pharmacy",
+    "segment": "pharmacy",
+    "area": "Chembur",
+    "years": 7,
+    "registration": "Not yet",
+    "bureau": "No record, new to credit",
+    "ownData": false,
+    "score": 62,
+    "band": "B",
+    "parts": [
+     [
+      "Sales level",
+      18,
+      25
+     ],
+     [
+      "Growth",
+      6,
+      20
+     ],
+     [
+      "Stability",
+      18,
+      25
+     ],
+     [
+      "Trading gaps",
+      10,
+      15
+     ],
+     [
+      "Customer diversity",
+      10,
+      15
+     ]
+    ],
+    "monthly": 65000,
+    "weeks": 52,
+    "zeroShare": 0.03021978021978022,
+    "weakWeek": 14000,
+    "uneven": false,
+    "usedBankData": false,
+    "existingMonthly": 0,
+    "loans": "None declared",
+    "room": {
+     "share": 0.15,
+     "daily": 321,
+     "weekly": 2244,
+     "binding": "average"
+    }
+   }
+  },
+  {
+   "id": "APP-1005",
+   "merchantId": "sunita",
+   "lenderId": "tarani",
+   "lender": "Tarani Bank",
+   "amount": 40000,
+   "requested": 40000,
+   "lowered": false,
+   "mode": "daily",
+   "each": 119,
+   "repayment": "Rs 119 a day",
+   "apr": 18.1,
+   "totalCost": 3694,
+   "consentId": "CNS-6SU2T",
+   "status": "Approved",
+   "ago": 40,
+   "history": [
+    {
+     "ago": 34,
+     "title": "Approved Rs 40,000",
+     "text": "Rs 40,000 at Rs 119 a day; Tarani Bank will pay into your bank account",
+     "by": "anjali",
+     "byName": "Anjali Rao, Tarani Bank",
+     "toMerchant": true
+    }
+   ],
+   "snapshot": {
+    "who": "Sunita Patil",
+    "shop": "Sunita General Stores",
+    "segment": "kirana",
+    "area": "Andheri",
+    "years": 6,
+    "registration": "Udyam",
+    "bureau": "Record found, no active loans",
+    "ownData": false,
+    "score": 78,
+    "band": "A",
+    "parts": [
+     [
+      "Sales level",
+      18,
+      25
+     ],
+     [
+      "Growth",
+      12,
+      20
+     ],
+     [
+      "Stability",
+      18,
+      25
+     ],
+     [
+      "Trading gaps",
+      15,
+      15
+     ],
+     [
+      "Customer diversity",
+      15,
+      15
+     ]
+    ],
+    "monthly": 80000,
+    "weeks": 52,
+    "zeroShare": 0.013736263736263736,
+    "weakWeek": 17000,
+    "uneven": false,
+    "usedBankData": false,
+    "existingMonthly": 0,
+    "loans": "None declared",
+    "room": {
+     "share": 0.12,
+     "daily": 316,
+     "weekly": 2209,
+     "binding": "average"
+    }
+   },
+   "approvedAmount": 40000,
+   "approvedEach": 119,
+   "decidedAgo": 34,
+   "decidedBy": "Anjali Rao"
+  },
+  {
+   "id": "APP-1006",
+   "merchantId": "mousumi",
+   "lenderId": "mitavya",
+   "lender": "Mitavya Finance",
+   "amount": 25000,
+   "requested": 25000,
+   "lowered": false,
+   "mode": "daily",
+   "each": 146,
+   "repayment": "Rs 146 a day",
+   "apr": 32.3,
+   "totalCost": 2034,
+   "consentId": "CNS-8MD3B",
+   "status": "Approved",
+   "ago": 44,
+   "history": [
+    {
+     "ago": 40,
+     "title": "Documents requested",
+     "text": "Bank statements, last 6 months",
+     "by": "vikram",
+     "byName": "Vikram Joshi, Mitavya Finance",
+     "toMerchant": true
+    },
+    {
+     "ago": 38,
+     "title": "Documents sent",
+     "text": "Simulated upload",
+     "by": "mousumi",
+     "byName": "",
+     "toMerchant": true
+    },
+    {
+     "ago": 14,
+     "title": "Approved Rs 25,000",
+     "text": "Rs 25,000 at Rs 146 a day; Mitavya Finance will pay into your bank account",
+     "by": "vikram",
+     "byName": "Vikram Joshi, Mitavya Finance",
+     "toMerchant": true
+    }
+   ],
+   "snapshot": {
+    "who": "Mousumi Das",
+    "shop": "Mousumi Stores",
+    "segment": "kirana",
+    "area": "Navi Mumbai",
+    "years": 8,
+    "registration": "Not yet",
+    "bureau": "No record, new to credit",
+    "ownData": false,
+    "score": 54,
+    "band": "C",
+    "parts": [
+     [
+      "Sales level",
+      12,
+      25
+     ],
+     [
+      "Growth",
+      12,
+      20
+     ],
+     [
+      "Stability",
+      10,
+      25
+     ],
+     [
+      "Trading gaps",
+      10,
+      15
+     ],
+     [
+      "Customer diversity",
+      10,
+      15
+     ]
+    ],
+    "monthly": 45000,
+    "weeks": 52,
+    "zeroShare": 0.024725274725274724,
+    "weakWeek": 9000,
+    "uneven": false,
+    "usedBankData": true,
+    "existingMonthly": 0,
+    "loans": "None declared",
+    "room": {
+     "share": 0.12,
+     "daily": 178,
+     "weekly": 1243,
+     "binding": "average"
+    }
+   },
+   "docsRequested": [
+    "Bank statements, last 6 months"
+   ],
+   "approvedAmount": 25000,
+   "approvedEach": 146,
+   "decidedAgo": 14,
+   "decidedBy": "Vikram Joshi"
+  }
+ ],
+ "consents": [
+  {
+   "id": "CNS-7A21K",
+   "merchantId": "imran",
+   "data": "Business profile; 52 weeks of Paytm sales",
+   "purpose": "Loan assessment",
+   "language": "Hindi",
+   "ago": 50.1,
+   "validDays": 90
+  },
+  {
+   "id": "CNS-3QX9P",
+   "merchantId": "prakash",
+   "data": "Business profile; 52 weeks of Paytm sales",
+   "purpose": "Loan assessment",
+   "language": "Marathi",
+   "ago": 48.1,
+   "validDays": 90
+  },
+  {
+   "id": "CNS-4WD8J",
+   "merchantId": "dinesh",
+   "data": "Business profile; 52 weeks of Paytm sales",
+   "purpose": "Loan assessment",
+   "language": "Hindi",
+   "ago": 26.1,
+   "validDays": 90
+  },
+  {
+   "id": "CNS-5HD4W",
+   "merchantId": "kavita",
+   "data": "Business profile; 52 weeks of Paytm sales",
+   "purpose": "Loan assessment",
+   "language": "English",
+   "ago": 22.1,
+   "validDays": 90
+  },
+  {
+   "id": "CNS-6SU2T",
+   "merchantId": "sunita",
+   "data": "Business profile; 52 weeks of Paytm sales",
+   "purpose": "Loan assessment",
+   "language": "Hindi",
+   "ago": 40.1,
+   "validDays": 90
+  },
+  {
+   "id": "CNS-8MD3B",
+   "merchantId": "mousumi",
+   "data": "Business profile; 17 weeks of Paytm sales; bank deposits (Account Aggregator, simulated)",
+   "purpose": "Loan assessment",
+   "language": "Bengali",
+   "ago": 44.2,
+   "validDays": 90
+  }
+ ],
+ "audit": [
+  {
+   "ago": 50.1,
+   "actor": "imran",
+   "event": "Consent given (CNS-7A21K)",
+   "detail": "Shown in Hindi"
+  },
+  {
+   "ago": 50,
+   "actor": "imran",
+   "event": "Applied to Arvesh Finance",
+   "detail": "Rs 50,000 (lower lender-specific offer; asked Rs 60,000), Rs 197 a day, 24.1% APR, existing loan counted"
+  },
+  {
+   "ago": 48.1,
+   "actor": "prakash",
+   "event": "Consent given (CNS-3QX9P)",
+   "detail": "Shown in Marathi"
+  },
+  {
+   "ago": 48,
+   "actor": "prakash",
+   "event": "Applied to Arvesh Finance",
+   "detail": "Rs 70,000 (lower lender-specific offer; asked Rs 75,000), Rs 275 a day, 24.1% APR"
+  },
+  {
+   "ago": 45,
+   "actor": "imran",
+   "event": "Cancelled by you in cooling-off (APP-1001)",
+   "detail": "No fee or penalty"
+  },
+  {
+   "ago": 44.2,
+   "actor": "mousumi",
+   "event": "Consent given (CNS-8MD3B)",
+   "detail": "Shown in Bengali"
+  },
+  {
+   "ago": 44,
+   "actor": "mousumi",
+   "event": "Applied to Mitavya Finance",
+   "detail": "Rs 25,000, Rs 146 a day, 32.3% APR"
+  },
+  {
+   "ago": 40.1,
+   "actor": "sunita",
+   "event": "Consent given (CNS-6SU2T)",
+   "detail": "Shown in Hindi"
+  },
+  {
+   "ago": 40,
+   "actor": "sunita",
+   "event": "Applied to Tarani Bank",
+   "detail": "Rs 40,000, Rs 119 a day, 18.1% APR"
+  },
+  {
+   "ago": 40,
+   "actor": "vikram",
+   "event": "Documents requested (APP-1006)",
+   "detail": "Bank statements, last 6 months"
+  },
+  {
+   "ago": 38,
+   "actor": "mousumi",
+   "event": "Documents sent (APP-1006)",
+   "detail": "Simulated upload"
+  },
+  {
+   "ago": 34,
+   "actor": "anjali",
+   "event": "Approved (APP-1005)",
+   "detail": "Rs 40,000 at Rs 119 a day; Tarani Bank will pay into your bank account"
+  },
+  {
+   "ago": 26.1,
+   "actor": "dinesh",
+   "event": "Consent given (CNS-4WD8J)",
+   "detail": "Shown in Hindi"
+  },
+  {
+   "ago": 26,
+   "actor": "dinesh",
+   "event": "Applied to Arvesh Finance",
+   "detail": "Rs 1,50,000, Rs 4,149 a week, 24.1% APR, weak-week check passed"
+  },
+  {
+   "ago": 22.1,
+   "actor": "kavita",
+   "event": "Consent given (CNS-5HD4W)",
+   "detail": "Shown in English"
+  },
+  {
+   "ago": 22,
+   "actor": "kavita",
+   "event": "Applied to Arvesh Finance",
+   "detail": "Rs 55,000, Rs 216 a day, 24.1% APR"
+  },
+  {
+   "ago": 14,
+   "actor": "vikram",
+   "event": "Approved (APP-1006)",
+   "detail": "Rs 25,000 at Rs 146 a day; Mitavya Finance will pay into your bank account"
+  }
+ ]
+}

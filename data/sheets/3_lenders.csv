@@ -1,0 +1,6 @@
+id,name,kind,minBand,minAmount,maxAmount,ratePct,feePct,months,modes,grievance
+tarani,Tarani Bank,Bank,A,10000,1000000,16,1,12,daily,grievance@taranibank.example
+arvesh,Arvesh Finance,NBFC,B,10000,500000,20,1.5,9,daily or weekly,grievance@arveshfinance.example
+navyug,Navyug Small Finance Bank,Small finance bank,B,100000,1000000,22,2,12,weekly,grievance@navyugsfb.example
+tejora,Tejora Finance,NBFC,B,10000,50000,18,3,6,daily,grievance@tejorafinance.example
+mitavya,Mitavya Finance,NBFC,C,10000,150000,24,2,6,daily,grievance@mitavyafinance.example

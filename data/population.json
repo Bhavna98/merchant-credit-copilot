@@ -1,0 +1,97 @@
+{
+ "note": "Synthetic population of 300 merchants. Not a real credit model.",
+ "diversityCuts": {
+  "kirana": [
+   23,
+   48
+  ],
+  "pharmacy": [
+   18,
+   42
+  ],
+  "wholesale": [
+   8,
+   13
+  ]
+ },
+ "merchants": 300,
+ "thinFile": 50,
+ "scored": 250,
+ "eligiblePct": 76,
+ "auc": 0.71,
+ "bands": [
+  {
+   "band": "A",
+   "n": 25
+  },
+  {
+   "band": "B",
+   "n": 82
+  },
+  {
+   "band": "C",
+   "n": 83
+  },
+  {
+   "band": "D",
+   "n": 60
+  }
+ ],
+ "fairness": {
+  "segment": {
+   "rows": [
+    {
+     "group": "kirana",
+     "eligiblePct": 78,
+     "n": 129
+    },
+    {
+     "group": "pharmacy",
+     "eligiblePct": 67,
+     "n": 67
+    },
+    {
+     "group": "wholesale",
+     "eligiblePct": 83,
+     "n": 54
+    }
+   ],
+   "gapPts": 16,
+   "flagged": true
+  },
+  "womenLed": {
+   "rows": [
+    {
+     "group": "Women-led",
+     "eligiblePct": 87,
+     "n": 46
+    },
+    {
+     "group": "Others",
+     "eligiblePct": 74,
+     "n": 204
+    }
+   ],
+   "gapPts": 13,
+   "flagged": true
+  },
+  "history": {
+   "rows": [
+    {
+     "group": "26+ weeks on Paytm",
+     "n": 250,
+     "eligiblePct": 76
+    },
+    {
+     "group": "Under 26 weeks (thin file, before bank data)",
+     "n": 50,
+     "eligiblePct": 0
+    }
+   ],
+   "gapPts": 76,
+   "flagged": true,
+   "note": "Thin-file merchants need the bank-data route; the synthetic population has no bank data, so their eligibility after it is not measured."
+  }
+ },
+ "scoringInputs": "Sales level, growth, stability, trading gaps, customer diversity. Women-led status and shop-type fairness groups are never scoring inputs; they are used only for aggregated monitoring."
+}

@@ -1,0 +1,18 @@
+ago,actor,event,detail
+50.1,imran,Consent given (CNS-7A21K),Shown in Hindi
+50,imran,Applied to Arvesh Finance,"Rs 50,000 (lower lender-specific offer; asked Rs 60,000), Rs 197 a day, 24.1% APR, existing loan counted"
+48.1,prakash,Consent given (CNS-3QX9P),Shown in Marathi
+48,prakash,Applied to Arvesh Finance,"Rs 70,000 (lower lender-specific offer; asked Rs 75,000), Rs 275 a day, 24.1% APR"
+45,imran,Cancelled by you in cooling-off (APP-1001),No fee or penalty
+44.2,mousumi,Consent given (CNS-8MD3B),Shown in Bengali
+44,mousumi,Applied to Mitavya Finance,"Rs 25,000, Rs 146 a day, 32.3% APR"
+40.1,sunita,Consent given (CNS-6SU2T),Shown in Hindi
+40,sunita,Applied to Tarani Bank,"Rs 40,000, Rs 119 a day, 18.1% APR"
+40,vikram,Documents requested (APP-1006),"Bank statements, last 6 months"
+38,mousumi,Documents sent (APP-1006),Simulated upload
+34,anjali,Approved (APP-1005),"Rs 40,000 at Rs 119 a day; Tarani Bank will pay into your bank account"
+26.1,dinesh,Consent given (CNS-4WD8J),Shown in Hindi
+26,dinesh,Applied to Arvesh Finance,"Rs 1,50,000, Rs 4,149 a week, 24.1% APR, weak-week check passed"
+22.1,kavita,Consent given (CNS-5HD4W),Shown in English
+22,kavita,Applied to Arvesh Finance,"Rs 55,000, Rs 216 a day, 24.1% APR"
+14,vikram,Approved (APP-1006),"Rs 25,000 at Rs 146 a day; Mitavya Finance will pay into your bank account"

@@ -1,0 +1,313 @@
+merchant_id,week_start,sales_inr,zero_sale_days,unique_payers,source
+sunita,2025-12-01,16724,1,55,paytm
+sunita,2025-12-08,15786,0,66,paytm
+sunita,2025-12-15,16529,0,56,paytm
+sunita,2025-12-22,17354,1,61,paytm
+sunita,2025-12-29,16952,0,63,paytm
+sunita,2026-01-05,16821,0,49,paytm
+sunita,2026-01-12,17696,0,62,paytm
+sunita,2026-01-19,17886,0,64,paytm
+sunita,2026-01-26,20177,0,65,paytm
+sunita,2026-02-02,17854,0,63,paytm
+sunita,2026-02-09,18154,0,62,paytm
+sunita,2026-02-16,18108,1,57,paytm
+sunita,2026-02-23,17145,0,62,paytm
+sunita,2026-03-02,16769,0,66,paytm
+sunita,2026-03-09,16702,0,59,paytm
+sunita,2026-03-16,20461,0,60,paytm
+sunita,2026-03-23,15029,0,70,paytm
+sunita,2026-03-30,17558,0,66,paytm
+sunita,2026-04-06,16127,0,61,paytm
+sunita,2026-04-13,17735,0,60,paytm
+sunita,2026-04-20,15729,0,58,paytm
+sunita,2026-04-27,18791,0,68,paytm
+sunita,2026-05-04,17518,0,59,paytm
+sunita,2026-05-11,20044,0,66,paytm
+sunita,2026-05-18,17644,0,59,paytm
+sunita,2026-05-25,20153,0,57,paytm
+sunita,2026-06-01,17671,0,57,paytm
+sunita,2026-06-08,19550,0,64,paytm
+sunita,2026-06-15,16670,0,61,paytm
+sunita,2026-06-22,18013,0,60,paytm
+sunita,2026-06-29,16394,0,62,paytm
+sunita,2026-07-06,17428,0,59,paytm
+sunita,2026-07-13,17934,0,67,paytm
+sunita,2026-07-20,18380,0,58,paytm
+sunita,2026-07-27,18204,1,54,paytm
+sunita,2026-08-03,18170,0,55,paytm
+sunita,2026-08-10,20396,0,76,paytm
+sunita,2026-08-17,18584,1,64,paytm
+sunita,2026-08-24,18571,0,51,paytm
+sunita,2026-08-31,16756,0,62,paytm
+sunita,2026-09-07,20007,0,59,paytm
+sunita,2026-09-14,15926,0,60,paytm
+sunita,2026-09-21,21836,0,59,paytm
+sunita,2026-09-28,19855,0,61,paytm
+sunita,2026-10-05,18702,0,60,paytm
+sunita,2026-10-12,22880,0,62,paytm
+sunita,2026-10-19,22587,0,61,paytm
+sunita,2026-10-26,22391,0,68,paytm
+sunita,2026-11-02,22624,0,64,paytm
+sunita,2026-11-09,22820,0,61,paytm
+sunita,2026-11-16,21804,0,57,paytm
+sunita,2026-11-23,18401,0,62,paytm
+imran,2025-12-01,8035,1,33,paytm
+imran,2025-12-08,9404,0,33,paytm
+imran,2025-12-15,9854,0,29,paytm
+imran,2025-12-22,10542,0,29,paytm
+imran,2025-12-29,10305,0,29,paytm
+imran,2026-01-05,9867,0,30,paytm
+imran,2026-01-12,9730,0,27,paytm
+imran,2026-01-19,10328,0,26,paytm
+imran,2026-01-26,11218,0,31,paytm
+imran,2026-02-02,9870,0,31,paytm
+imran,2026-02-09,9873,0,32,paytm
+imran,2026-02-16,10177,1,29,paytm
+imran,2026-02-23,10404,0,27,paytm
+imran,2026-03-02,9741,1,31,paytm
+imran,2026-03-09,10062,0,31,paytm
+imran,2026-03-16,11647,0,29,paytm
+imran,2026-03-23,9653,0,31,paytm
+imran,2026-03-30,10632,0,29,paytm
+imran,2026-04-06,10440,1,32,paytm
+imran,2026-04-13,11253,0,32,paytm
+imran,2026-04-20,11036,0,27,paytm
+imran,2026-04-27,11989,0,29,paytm
+imran,2026-05-04,11791,0,30,paytm
+imran,2026-05-11,11273,0,28,paytm
+imran,2026-05-18,12725,0,32,paytm
+imran,2026-05-25,10948,0,28,paytm
+imran,2026-06-01,11994,0,25,paytm
+imran,2026-06-08,10836,0,30,paytm
+imran,2026-06-15,10467,0,29,paytm
+imran,2026-06-22,11918,1,28,paytm
+imran,2026-06-29,14173,0,31,paytm
+imran,2026-07-06,11333,0,33,paytm
+imran,2026-07-13,12837,0,34,paytm
+imran,2026-07-20,12397,0,28,paytm
+imran,2026-07-27,12962,1,30,paytm
+imran,2026-08-03,12482,1,33,paytm
+imran,2026-08-10,12590,0,33,paytm
+imran,2026-08-17,12054,0,30,paytm
+imran,2026-08-24,14751,0,28,paytm
+imran,2026-08-31,13468,0,27,paytm
+imran,2026-09-07,13372,0,28,paytm
+imran,2026-09-14,13339,0,30,paytm
+imran,2026-09-21,12301,0,31,paytm
+imran,2026-09-28,12888,0,27,paytm
+imran,2026-10-05,13222,0,30,paytm
+imran,2026-10-12,13341,0,29,paytm
+imran,2026-10-19,12580,0,30,paytm
+imran,2026-10-26,12336,0,29,paytm
+imran,2026-11-02,12090,0,30,paytm
+imran,2026-11-09,11048,0,30,paytm
+imran,2026-11-16,13656,0,26,paytm
+imran,2026-11-23,12766,0,29,paytm
+mousumi,2025-12-01,9499,0,,"bank (Account Aggregator, simulated)"
+mousumi,2025-12-08,8783,0,,"bank (Account Aggregator, simulated)"
+mousumi,2025-12-15,10700,0,,"bank (Account Aggregator, simulated)"
+mousumi,2025-12-22,12209,0,,"bank (Account Aggregator, simulated)"
+mousumi,2025-12-29,7909,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-01-05,8760,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-01-12,9298,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-01-19,7678,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-01-26,9204,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-02-02,10363,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-02-09,11005,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-02-16,8977,1,,"bank (Account Aggregator, simulated)"
+mousumi,2026-02-23,8921,1,,"bank (Account Aggregator, simulated)"
+mousumi,2026-03-02,12354,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-03-09,10637,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-03-16,11392,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-03-23,11514,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-03-30,8476,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-04-06,13222,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-04-13,8897,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-04-20,10814,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-04-27,10722,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-05-04,8794,1,,"bank (Account Aggregator, simulated)"
+mousumi,2026-05-11,12563,1,,"bank (Account Aggregator, simulated)"
+mousumi,2026-05-18,8243,1,,"bank (Account Aggregator, simulated)"
+mousumi,2026-05-25,10556,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-06-01,8042,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-06-08,10049,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-06-15,11449,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-06-22,9477,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-06-29,12251,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-07-06,13219,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-07-13,8871,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-07-20,10769,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-07-27,9931,0,,"bank (Account Aggregator, simulated)"
+mousumi,2026-08-03,13174,0,32,paytm
+mousumi,2026-08-10,11362,0,31,paytm
+mousumi,2026-08-17,11521,0,36,paytm
+mousumi,2026-08-24,11739,0,37,paytm
+mousumi,2026-08-31,12129,1,33,paytm
+mousumi,2026-09-07,12242,0,32,paytm
+mousumi,2026-09-14,10940,0,33,paytm
+mousumi,2026-09-21,11898,0,33,paytm
+mousumi,2026-09-28,6614,0,37,paytm
+mousumi,2026-10-05,10075,0,31,paytm
+mousumi,2026-10-12,8909,1,34,paytm
+mousumi,2026-10-19,10107,1,39,paytm
+mousumi,2026-10-26,11022,1,39,paytm
+mousumi,2026-11-02,9504,0,36,paytm
+mousumi,2026-11-09,13727,0,35,paytm
+mousumi,2026-11-16,9912,0,30,paytm
+mousumi,2026-11-23,9574,0,33,paytm
+dinesh,2025-12-01,41554,1,15,paytm
+dinesh,2025-12-08,69271,0,17,paytm
+dinesh,2025-12-15,42654,0,17,paytm
+dinesh,2025-12-22,148003,1,13,paytm
+dinesh,2025-12-29,44617,0,17,paytm
+dinesh,2026-01-05,71421,0,17,paytm
+dinesh,2026-01-12,51236,0,18,paytm
+dinesh,2026-01-19,157454,0,17,paytm
+dinesh,2026-01-26,45775,0,17,paytm
+dinesh,2026-02-02,72253,0,16,paytm
+dinesh,2026-02-09,43036,0,17,paytm
+dinesh,2026-02-16,147035,1,18,paytm
+dinesh,2026-02-23,41813,0,16,paytm
+dinesh,2026-03-02,82121,0,16,paytm
+dinesh,2026-03-09,37299,1,19,paytm
+dinesh,2026-03-16,154197,0,18,paytm
+dinesh,2026-03-23,40209,0,17,paytm
+dinesh,2026-03-30,70451,0,16,paytm
+dinesh,2026-04-06,39112,0,16,paytm
+dinesh,2026-04-13,165512,0,18,paytm
+dinesh,2026-04-20,43865,0,16,paytm
+dinesh,2026-04-27,80123,0,18,paytm
+dinesh,2026-05-04,44170,0,16,paytm
+dinesh,2026-05-11,178009,0,15,paytm
+dinesh,2026-05-18,44208,0,15,paytm
+dinesh,2026-05-25,77923,0,17,paytm
+dinesh,2026-06-01,41501,0,16,paytm
+dinesh,2026-06-08,157749,0,16,paytm
+dinesh,2026-06-15,40730,1,17,paytm
+dinesh,2026-06-22,68839,0,16,paytm
+dinesh,2026-06-29,44810,0,18,paytm
+dinesh,2026-07-06,160951,1,16,paytm
+dinesh,2026-07-13,45500,0,15,paytm
+dinesh,2026-07-20,71869,0,15,paytm
+dinesh,2026-07-27,51316,1,21,paytm
+dinesh,2026-08-03,162622,0,17,paytm
+dinesh,2026-08-10,46413,0,14,paytm
+dinesh,2026-08-17,65795,1,17,paytm
+dinesh,2026-08-24,50210,0,16,paytm
+dinesh,2026-08-31,137594,0,16,paytm
+dinesh,2026-09-07,55052,0,16,paytm
+dinesh,2026-09-14,78778,0,17,paytm
+dinesh,2026-09-21,46665,0,16,paytm
+dinesh,2026-09-28,163757,0,17,paytm
+dinesh,2026-10-05,46131,0,17,paytm
+dinesh,2026-10-12,72340,0,18,paytm
+dinesh,2026-10-19,46181,0,17,paytm
+dinesh,2026-10-26,163071,0,17,paytm
+dinesh,2026-11-02,44358,0,15,paytm
+dinesh,2026-11-09,72441,1,17,paytm
+dinesh,2026-11-16,44622,0,17,paytm
+dinesh,2026-11-23,187382,0,15,paytm
+prakash,2025-12-01,16570,0,56,paytm
+prakash,2025-12-08,12206,1,64,paytm
+prakash,2025-12-15,16251,0,54,paytm
+prakash,2025-12-22,14845,0,59,paytm
+prakash,2025-12-29,15859,0,67,paytm
+prakash,2026-01-05,12043,1,60,paytm
+prakash,2026-01-12,15948,0,59,paytm
+prakash,2026-01-19,15590,0,66,paytm
+prakash,2026-01-26,13929,0,64,paytm
+prakash,2026-02-02,16791,1,62,paytm
+prakash,2026-02-09,16327,0,55,paytm
+prakash,2026-02-16,14759,0,61,paytm
+prakash,2026-02-23,14420,0,56,paytm
+prakash,2026-03-02,16219,0,57,paytm
+prakash,2026-03-09,12594,0,57,paytm
+prakash,2026-03-16,18404,0,60,paytm
+prakash,2026-03-23,18100,0,59,paytm
+prakash,2026-03-30,14266,0,60,paytm
+prakash,2026-04-06,15985,1,61,paytm
+prakash,2026-04-13,16292,1,63,paytm
+prakash,2026-04-20,17468,1,68,paytm
+prakash,2026-04-27,15042,0,59,paytm
+prakash,2026-05-04,13925,0,60,paytm
+prakash,2026-05-11,14586,0,56,paytm
+prakash,2026-05-18,17325,0,61,paytm
+prakash,2026-05-25,14849,1,55,paytm
+prakash,2026-06-01,16329,0,61,paytm
+prakash,2026-06-08,17550,0,66,paytm
+prakash,2026-06-15,16049,0,59,paytm
+prakash,2026-06-22,13041,0,63,paytm
+prakash,2026-06-29,16471,0,56,paytm
+prakash,2026-07-06,15825,1,61,paytm
+prakash,2026-07-13,16734,0,62,paytm
+prakash,2026-07-20,14946,0,57,paytm
+prakash,2026-07-27,17820,0,57,paytm
+prakash,2026-08-03,15613,0,62,paytm
+prakash,2026-08-10,15906,0,58,paytm
+prakash,2026-08-17,18825,0,55,paytm
+prakash,2026-08-24,17965,0,53,paytm
+prakash,2026-08-31,16507,0,56,paytm
+prakash,2026-09-07,17591,0,58,paytm
+prakash,2026-09-14,15834,0,64,paytm
+prakash,2026-09-21,18115,0,58,paytm
+prakash,2026-09-28,16701,0,57,paytm
+prakash,2026-10-05,17591,0,57,paytm
+prakash,2026-10-12,16845,1,62,paytm
+prakash,2026-10-19,18276,0,59,paytm
+prakash,2026-10-26,16354,0,52,paytm
+prakash,2026-11-02,18234,0,70,paytm
+prakash,2026-11-09,19439,0,59,paytm
+prakash,2026-11-16,18546,0,56,paytm
+prakash,2026-11-23,16295,0,57,paytm
+kavita,2025-12-01,13973,0,27,paytm
+kavita,2025-12-08,14535,0,29,paytm
+kavita,2025-12-15,15026,1,30,paytm
+kavita,2025-12-22,13275,0,33,paytm
+kavita,2025-12-29,17024,1,32,paytm
+kavita,2026-01-05,14557,1,30,paytm
+kavita,2026-01-12,14753,0,33,paytm
+kavita,2026-01-19,11950,0,31,paytm
+kavita,2026-01-26,15484,0,29,paytm
+kavita,2026-02-02,16584,0,27,paytm
+kavita,2026-02-09,16225,0,31,paytm
+kavita,2026-02-16,14593,0,29,paytm
+kavita,2026-02-23,13763,0,35,paytm
+kavita,2026-03-02,16394,1,31,paytm
+kavita,2026-03-09,12046,0,25,paytm
+kavita,2026-03-16,16361,1,28,paytm
+kavita,2026-03-23,15857,1,29,paytm
+kavita,2026-03-30,15430,0,29,paytm
+kavita,2026-04-06,14199,0,30,paytm
+kavita,2026-04-13,15770,0,29,paytm
+kavita,2026-04-20,15394,0,32,paytm
+kavita,2026-04-27,15404,0,32,paytm
+kavita,2026-05-04,13781,0,29,paytm
+kavita,2026-05-11,12180,0,31,paytm
+kavita,2026-05-18,12890,1,32,paytm
+kavita,2026-05-25,15391,0,27,paytm
+kavita,2026-06-01,15480,0,31,paytm
+kavita,2026-06-08,17041,0,32,paytm
+kavita,2026-06-15,14064,1,27,paytm
+kavita,2026-06-22,17314,0,28,paytm
+kavita,2026-06-29,16401,0,31,paytm
+kavita,2026-07-06,14879,0,33,paytm
+kavita,2026-07-13,13590,0,29,paytm
+kavita,2026-07-20,15559,0,33,paytm
+kavita,2026-07-27,17351,0,34,paytm
+kavita,2026-08-03,14483,1,29,paytm
+kavita,2026-08-10,18389,0,26,paytm
+kavita,2026-08-17,13649,0,30,paytm
+kavita,2026-08-24,12726,0,29,paytm
+kavita,2026-08-31,13444,0,29,paytm
+kavita,2026-09-07,15396,0,30,paytm
+kavita,2026-09-14,16044,0,30,paytm
+kavita,2026-09-21,13809,0,30,paytm
+kavita,2026-09-28,13800,1,31,paytm
+kavita,2026-10-05,18461,0,30,paytm
+kavita,2026-10-12,15387,0,31,paytm
+kavita,2026-10-19,15386,0,27,paytm
+kavita,2026-10-26,12099,0,31,paytm
+kavita,2026-11-02,16247,0,27,paytm
+kavita,2026-11-09,13951,1,29,paytm
+kavita,2026-11-16,16019,0,33,paytm
+kavita,2026-11-23,16194,0,29,paytm

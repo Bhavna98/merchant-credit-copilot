@@ -1,0 +1,7 @@
+[
+  {"id": "tarani", "name": "Tarani Bank", "kind": "Bank", "minBand": "A", "minAmount": 10000, "maxAmount": 1000000, "ratePct": 16, "feePct": 1, "months": 12, "modes": ["daily"], "grievance": "grievance@taranibank.example"},
+  {"id": "arvesh", "name": "Arvesh Finance", "kind": "NBFC", "minBand": "B", "minAmount": 10000, "maxAmount": 500000, "ratePct": 20, "feePct": 1.5, "months": 9, "modes": ["daily", "weekly"], "grievance": "grievance@arveshfinance.example"},
+  {"id": "navyug", "name": "Navyug Small Finance Bank", "kind": "Small finance bank", "minBand": "B", "minAmount": 100000, "maxAmount": 1000000, "ratePct": 22, "feePct": 2, "months": 12, "modes": ["weekly"], "grievance": "grievance@navyugsfb.example"},
+  {"id": "tejora", "name": "Tejora Finance", "kind": "NBFC", "minBand": "B", "minAmount": 10000, "maxAmount": 50000, "ratePct": 18, "feePct": 3, "months": 6, "modes": ["daily"], "grievance": "grievance@tejorafinance.example"},
+  {"id": "mitavya", "name": "Mitavya Finance", "kind": "NBFC", "minBand": "C", "minAmount": 10000, "maxAmount": 150000, "ratePct": 24, "feePct": 2, "months": 6, "modes": ["daily"], "grievance": "grievance@mitavyafinance.example"}
+]
