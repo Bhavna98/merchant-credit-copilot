@@ -13,7 +13,7 @@
     suresh: { name: 'Suresh Pillai', role: 'MSME credit officer, Navyug Small Finance Bank', home: 'queue', views: ['queue'], lenderId: 'navyug' },
     farah: { name: 'Farah Khan', role: 'Credit analyst, Tejora Finance (NBFC)', home: 'queue', views: ['queue'], lenderId: 'tejora' },
     vikram: { name: 'Vikram Joshi', role: 'Credit manager, Mitavya Finance (NBFC)', home: 'queue', views: ['queue'], lenderId: 'mitavya' },
-    meera: { name: 'Meera Iyer', role: 'Credit product and compliance lead, Paytm (lending service provider)', home: 'monitor', views: ['monitor', 'compliance', 'revenue'] }
+    meera: { name: 'Meera Iyer', role: 'Credit product and compliance lead, Paytm (lending service provider)', home: 'monitor', views: ['monitor', 'shops', 'compliance', 'revenue'] }
   };
   var REJECT_REASONS = ['Repayment capacity too low for our policy', 'Business stability below our policy', 'Credit bureau findings', 'Documents incomplete or could not be verified', 'Outside our lending policy (sector, area or amount)', 'Other (explain below)'];
   var DOCS = ['Bank statements, last 6 months', 'Udyam or GST certificate', 'Shop and establishment licence', 'Drug licence (pharmacies)', 'Owner KYC (PAN and Aadhaar)'];
@@ -25,7 +25,10 @@
     var a = (D.accounts || []).filter(function (x) { return x.name === USERS[k].name; })[0];
     if (a) USERS[k].email = a.email;
   });
-  function merchantsForMetrics() { return SB ? (D.merchantsFromDb || []) : D.merchants; }
+  // Shops that registered themselves count only once Paytm has verified them.
+  function merchantsForMetrics() { return SB ? (D.merchantsFromDb || []).filter(function (m) { return !m.selfRegistered || m.status === 'verified'; }) : D.merchants; }
+  function selfShops() { return SB ? (D.merchantsFromDb || []).filter(function (m) { return m.selfRegistered; }) : []; }
+  function pendingBadge() { var n = selfShops().filter(function (m) { return m.status === 'pending'; }).length; return n ? ' (' + n + ')' : ''; }
   var ui = { action: null, err: [], preview: null, picked: null, rev: { merchants: 10000, takeup: 8, avg: 70000, fee: 2, coll: 0.5 } };
 
   function inr(n) { return '₹' + Math.round(n).toLocaleString('en-IN'); }
@@ -33,7 +36,7 @@
   function when(iso) { var d = new Date(iso); return isNaN(d) ? esc(iso) : d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); }
   function user() { try { return sessionStorage.getItem('mcc_bo_user'); } catch (e) { return ui.user; } }
   function setUser(u) { ui.user = u; try { if (u) sessionStorage.setItem('mcc_bo_user', u); else sessionStorage.removeItem('mcc_bo_user'); } catch (e) {} }
-  function view() { var h = (location.hash || '').replace('#', ''); return ['signin', 'queue', 'monitor', 'compliance', 'revenue'].indexOf(h) >= 0 ? h : 'signin'; }
+  function view() { var h = (location.hash || '').replace('#', ''); return ['signin', 'queue', 'monitor', 'shops', 'compliance', 'revenue'].indexOf(h) >= 0 ? h : 'signin'; }
   function cap(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : ''; }
 
   // Score details for an application: saved with it, or worked out again for a demo merchant.
@@ -47,7 +50,7 @@
 
   function shell(inner) {
     var u = USERS[user()], v = view();
-    var nav = [['queue', 'Lender queue'], ['monitor', 'Monitoring'], ['compliance', 'Compliance'], ['revenue', 'Paytm revenue']].filter(function (n) { return u.views.indexOf(n[0]) >= 0; }).map(function (n) {
+    var nav = [['queue', 'Lender queue'], ['monitor', 'Monitoring'], ['shops', 'New merchants' + pendingBadge()], ['compliance', 'Compliance'], ['revenue', 'Paytm revenue']].filter(function (n) { return u.views.indexOf(n[0]) >= 0; }).map(function (n) {
       return n[0] === v ? '<span class="nav on">' + n[1] + '</span>' : '<a class="nav" href="#' + n[0] + '">' + n[1] + '</a>';
     }).join('');
     return '<div class="banner">Academic prototype · FT26 Group A04, SBM-NMIMS · synthetic data · not affiliated with or endorsed by Paytm · not a credit decision · fictional lenders' + (window.MCCStore && window.MCCStore.mode() === 'supabase' ? ' · <b>shared database</b>' : ' · <b>offline demo: data stays in this browser</b>') + '</div>' +
@@ -109,6 +112,7 @@
     var sec = function (t) { return '<div class="small" style="font-weight:600;text-transform:uppercase;letter-spacing:.4px;border-top:1px solid var(--line-2);padding-top:10px">' + t + '</div>'; };
     var kv = function (k, v, tag) { return '<div class="kv" style="font-size:13px"><span>' + k + '</span><span style="text-align:right"><b>' + v + '</b>' + (tag ? ' <span class="pill amber" style="font-size:11px">' + tag + '</span>' : '') + '</span></div>'; };
     var html = '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b style="font-size:16px">' + esc(d.who) + '</b><br><span class="small">' + esc(d.shop) + ' · ' + esc(cap(d.segment)) + ', ' + esc(d.area) + ' · ' + a.id + ' · consent ' + esc(a.consentId) + '</span></div>' + statusPill(a.status) + '</div>' +
+      (d.selfDeclared ? '<div class="note amber" style="font-size:13px"><b>Self-registered shop.</b> Paytm verified the shop (KYC), but its sales were typed in by the merchant, not taken from Paytm records. Consider asking for bank statements.</div>' : '') +
       kv('Applied for', inr(a.amount) + (a.lowered ? ' (lower offer; asked ' + inr(a.requested) + ')' : '') + ' · ' + esc(String(a.repayment).replace('Rs ', '₹')) + ' · APR ' + a.apr + '%') +
       sec('1 · Business stability (copilot score)') +
       '<div style="font-size:14px;font-weight:600">' + d.score + ' / 100 · band ' + d.band + '</div>' +
@@ -148,6 +152,40 @@
     html += sec('Decision history') + (hist.length ? hist.map(function (h) { return '<div style="font-size:13px"><b>' + esc(h.title) + '</b>' + (h.text ? ': ' + esc(h.text) : '') + '<div class="small">' + when(h.at) + ' · ' + esc(h.byName || h.by || '') + (h.toMerchant ? ' · shown to merchant' : ' · internal') + '</div></div>'; }).join('') : '<div class="small">Nothing yet.</div>');
     return html + '</div>';
   }
+
+  // Paytm: verify or reject shops that registered themselves (simulated KYC). Lenders never see unverified shops.
+  views.shops = function () {
+    if (!SB) return shell('<h1>New merchants</h1><div class="note blue">Shops can register themselves only when the site uses the shared database (Supabase). The offline demo has the six demo merchants only.</div>');
+    var list = selfShops().slice().sort(function (a, b) {
+      var o = { pending: 0, verified: 1, rejected: 2 };
+      return (o[a.status] - o[b.status]) || ((b.createdAt || '') < (a.createdAt || '') ? -1 : 1);
+    });
+    var pill = function (st) { return '<span class="pill ' + (st === 'verified' ? 'green' : st === 'rejected' ? 'red' : 'amber') + '">' + (st === 'pending' ? 'Awaiting verification' : st === 'verified' ? 'Verified' : 'Rejected') + '</span>'; };
+    var cards = list.map(function (m) {
+      var bw = m.bankWeeks || [];
+      var thin = m.weeks.length < E.RULES.minWeeksPaytm && !bw.length;
+      var sc = thin ? null : E.scoreMerchant({ segment: m.segment, weeks: m.weeks, bankWeeks: bw.length ? bw : null }, D.cuts);
+      var f = E.features(m.weeks);
+      var open = ui.reviewing === m.id;
+      return '<div class="card" style="gap:10px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b style="font-size:16px">' + esc(m.owner) + ' · ' + esc(m.shop) + '</b><br><span class="small">' + esc(cap(m.segment)) + (m.area ? ', ' + esc(m.area) : '') + ' · ' + esc(m.id) + (m.createdAt ? ' · registered ' + when(m.createdAt) : '') + '</span></div>' + pill(m.status) + '</div>' +
+        '<div class="kv" style="font-size:13px"><span>Sales (self-declared)</span><b>' + m.weeks.length + ' weeks · about ' + inr(f.monthly) + ' a month</b></div>' +
+        (bw.length ? '<div class="kv" style="font-size:13px"><span>Bank deposits before Paytm (self-declared, Account Aggregator simulated)</span><b>' + bw.length + ' weeks · about ' + inr(E.features(bw).monthly) + ' a month</b></div>' : '') +
+        '<div class="kv" style="font-size:13px"><span>Copilot score (if verified)' + (bw.length ? ', with bank data' : '') + '</span><b>' + (sc ? sc.score + ' / 100 · band ' + sc.band : 'Not enough history') + '</b></div>' +
+        '<div class="kv" style="font-size:13px"><span>Years running · need</span><b>' + esc(m.years) + ' years · ' + inr(m.need || 0) + '</b></div>' +
+        '<div class="kv" style="font-size:13px"><span>Existing repayments</span><b>' + (m.existingLoan ? inr(m.existingLoan.monthly) + ' a month' : 'None declared') + '</b></div>' +
+        (m.status !== 'pending' ? '<div class="small">' + (m.status === 'verified' ? 'Verified' : 'Rejected') + (m.reviewedBy ? ' by ' + esc(m.reviewedBy) : '') + (m.reviewedAt ? ', ' + when(m.reviewedAt) : '') + (m.reviewNote ? ': ' + esc(m.reviewNote) : '') + '</div>' :
+          (open
+            ? '<div class="small" style="font-weight:600">KYC checks (simulated): PAN, Aadhaar, bank account in the owner\'s name, shop photo. Sales would be matched with Paytm settlement records.</div>' +
+              '<label class="field" style="font-size:13px">Note (required to reject)<input class="input" id="revNote" value="' + esc(ui.revNote || '') + '" placeholder="e.g. PAN name does not match the shop owner"></label>' +
+              (ui.revErr ? '<div class="note amber">' + esc(ui.revErr) + '</div>' : '') +
+              '<div class="row2"><button class="btn" data-act="verifyShop" data-id="' + esc(m.id) + '"' + (ui.busy ? ' disabled' : '') + '>Verify shop</button><button class="btn secondary" data-act="rejectShop" data-id="' + esc(m.id) + '"' + (ui.busy ? ' disabled' : '') + '>Reject</button></div>'
+            : '<button class="btn secondary" data-act="review" data-id="' + esc(m.id) + '">Review this shop</button>')) +
+        '</div>';
+    }).join('');
+    return shell('<h1>New merchants</h1><p class="muted">Shops that registered themselves. Paytm verifies each one (KYC) before it can apply; lenders never see a shop that is not verified. Every decision goes into the audit log.</p>' +
+      (cards || '<div class="note blue">No shops have registered yet. New merchants register from the merchant app\'s sign-in screen.</div>') +
+      '<div class="small">Paytm cannot change a lender\'s decision. Verifying a shop only lets it apply.</div>');
+  };
 
   views.monitor = function () {
     var M = window.MCCMetrics.summary(S.all(), D.lenders, merchantsForMetrics());
@@ -295,6 +333,16 @@
       ui.action = null; ui.err = []; render();
     }
     if (act === 'reset') { S.reset(); render(); }
+    if (act === 'review') { ui.reviewing = el.getAttribute('data-id'); ui.revNote = ''; ui.revErr = ''; render(); }
+    if (act === 'verifyShop' || act === 'rejectShop') {
+      var sid = el.getAttribute('data-id'), note = ((document.getElementById('revNote') || {}).value || '').trim();
+      ui.revNote = note;
+      if (act === 'rejectShop' && !note) { ui.revErr = 'A rejection needs a reason, so the merchant knows what to fix.'; render(); return; }
+      ui.busy = true; ui.revErr = ''; render();
+      S.reviewMerchant(sid, act === 'verifyShop' ? 'verified' : 'rejected', note).then(function () {
+        ui.busy = false; ui.reviewing = null; ui.revNote = ''; render();
+      }).catch(function (err) { ui.busy = false; ui.revErr = (err && err.message) || String(err); render(); });
+    }
   });
   root.addEventListener('input', function (e) {
     var k = e.target.getAttribute('data-knob'); if (!k) return;

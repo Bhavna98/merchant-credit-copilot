@@ -44,6 +44,9 @@
     return map[x] ? t(map[x]) : x;
   }
   function histText(x) { return x === 'No fee or penalty' ? t('hNoFee') : x === 'Simulated upload' ? t('hSimUpload') : x; }
+  // "Try your own shop" never writes to the shared database: the figures stay on this device.
+  function ownShared() { return SB && st.mid === 'own'; }
+  function log() { if (!ownShared()) S.log.apply(S, arguments); }
   function seg(x) { return t('seg_' + x); }
   function segC(x) { return t('segC_' + x); }
   function stLabel(x) { return t('st_' + x); }
@@ -117,10 +120,10 @@
     var chip = function (on, act, val, label) { return '<button class="chip' + (on ? ' on' : '') + '" data-act="' + act + '" data-val="' + val + '">' + label + '</button>'; };
     var regNote = reg === 'Not yet' ? t('regNoteNone') : t('regNoteHas', { reg: reg });
     return frame(
-      accountBar(m) +
-      '<div style="display:flex;flex-direction:column;gap:6px"><h1>' + t('shopTitle') + '</h1><p class="muted">' + t('shopSub') + '</p></div>' +
-      '<div class="card tint"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b style="font-size:17px">' + esc(m.shop) + '</b><br><span class="muted" style="font-size:13.5px">' + esc(m.owner) + ' · ' + segC(m.segment) + ', ' + esc(m.area) + '</span></div><span class="pill">' + t('fromPaytm') + '</span></div>' +
-      (m.id === 'own' ? '<div style="font-size:13.5px">' + t('ownDataLine', { n: m.weeks.length }) + (m.estimated ? t('estimated') : '') + '</div></div>' : '<div style="font-size:13.5px">' + t('onPaytmSince', { since: esc(monthYear(m.paytmSince)), n: m.weeks.length }) + '</div></div>') +
+      accountBar(m) + shopStatus(m) +
+      '<div style="display:flex;flex-direction:column;gap:6px"><h1>' + t('shopTitle') + '</h1><p class="muted">' + t(m.selfRegistered ? 'shopSubSelf' : 'shopSub') + '</p></div>' +
+      '<div class="card tint"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><b style="font-size:17px">' + esc(m.shop) + '</b><br><span class="muted" style="font-size:13.5px">' + esc(m.owner) + ' · ' + segC(m.segment) + ', ' + esc(m.area) + '</span></div><span class="pill' + (m.selfRegistered ? ' amber' : '') + '">' + t(m.selfRegistered ? 'pillSelf' : 'fromPaytm') + '</span></div>' +
+      (m.id === 'own' ? '<div style="font-size:13.5px">' + t('ownDataLine', { n: m.weeks.length }) + (m.estimated ? t('estimated') : '') + '</div></div>' : '<div style="font-size:13.5px">' + (m.selfRegistered ? t('selfDeclaredLine', { since: esc(monthYear(m.paytmSince)), n: m.weeks.length }) : t('onPaytmSince', { since: esc(monthYear(m.paytmSince)), n: m.weeks.length })) + '</div></div>') +
       '<label class="field">' + t('qYears') + '<input class="input" id="years" inputmode="numeric" value="' + m.years + '"><span class="small" style="font-weight:400">' + t('hYears') + '</span></label>' +
       '<label class="field">' + t('qNeed') + '<input class="input" id="need" inputmode="numeric" value="' + (st.need || m.need) + '"></label>' +
       '<label class="field">' + t('qPurpose') + '<input class="input" id="purpose" value="' + esc(m.purpose) + '"></label>' +
@@ -133,10 +136,18 @@
     );
   };
 
+  // Self-registered shops: where Paytm's verification stands.
+  function shopStatus(m) {
+    if (!m.selfRegistered) return '';
+    if (m.status === 'pending') return '<div class="note blue"><b>' + t('stPendingTitle') + '</b><br>' + t('pendingNote') + '</div>';
+    if (m.status === 'rejected') return '<div class="note amber"><b>' + t('stRejectedTitle') + '</b><br>' + t('rejectedNote', { reason: esc(m.reviewNote || '') }) + '</div>';
+    return '<div class="note green"><b>' + t('stVerifiedTitle') + '</b><br>' + t('verifiedNote') + '</div>';
+  }
+  function canApply(m) { return !m.selfRegistered || m.status === 'verified'; }
   function accountBar(m) {
     var mine = S.all().applications.filter(function (a) { return a.merchantId === m.id; });
     var news = mine.filter(function (a) { return a.status === S.STATUS.docs || a.status === S.STATUS.approved || a.status === S.STATUS.approvedLower || a.status === S.STATUS.rejected; }).length;
-    return '<div class="row2" style="align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap"><span class="muted" style="font-size:13px">' + t('signedIn', { name: esc(m.owner) }) + '</span>' +
+    return '<div class="row2" style="align-items:center;justify-content:space-between;font-size:13px;flex-wrap:wrap"><span class="muted" style="font-size:13px">' + t(m.selfRegistered ? 'signedInReal' : 'signedIn', { name: esc(m.owner) }) + '</span>' +
       '<span style="display:flex;gap:12px"><a href="#" data-act="go" data-to="myapps">' + t('myApps') + (mine.length ? ' (' + mine.length + ')' : '') + (news ? ' <span class="pill amber" style="font-size:11px">' + t(news > 1 ? 'updateN' : 'update1', { n: news }) + '</span>' : '') + '</a>' +
       '<a href="#" data-act="signout">' + t('switchAcct') + '</a></span></div>';
   }
@@ -153,6 +164,7 @@
         '<p class="muted">' + t('loginSubSB') + '</p></div>' +
         (st.loginError ? '<div class="note amber">' + esc(st.loginError) + '</div>' : '') +
         '<div style="display:flex;flex-direction:column;gap:10px">' + accts + '</div>' +
+        '<div class="card tint"><b>' + t('regAsk') + '</b><span class="small">' + t('regAskSub') + '</span><button class="btn" data-act="regStart">' + t('regBtn') + '</button></div>' +
         '<button class="btn secondary" data-act="go" data-to="own">' + t('tryOwnSB') + '</button>');
     }
     var acct = D.merchants.map(function (x) {
@@ -354,8 +366,21 @@
       '<button class="btn" data-act="go" data-to="own">' + t('editFigures') + '</button>');
   };
 
-  screens.own = function () {
-    var o = st.own || (st.own = { name: '', segment: 'kirana', years: '', need: '', existing: '', method: 'monthly', months: ['', '', '', '', '', '', '', '', '', '', '', ''], closed: '', csv: null, csvName: '', error: '' });
+  screens.signup = function () { return ownForm(true); };
+  // Registration only: shops with under 6 months on Paytm add bank deposits for the months before they joined
+  // (Account Aggregator, simulated). Stored as bank data, like Mousumi's.
+  function bankSection(o, monthNames) {
+    o.bank = o.bank || ['', '', '', '', '', '', '', '', '', '', '', ''];
+    var open = o.bankOpen || o.bank.some(function (v) { return String(v).trim() !== ''; });
+    if (!open) return '<button class="btn secondary" data-act="bankOpen">' + t('bankRegBtn') + '</button>';
+    return '<div class="card tint" style="gap:8px"><b>' + t('bankRegTitle') + '</b><span class="small">' + t('bankRegHint') + '</span>' +
+      '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' + o.bank.map(function (v, i) {
+        return '<label class="field" style="font-weight:500">' + monthNames[i] + '<input class="input own-bank" data-i="' + i + '" inputmode="numeric" placeholder="₹" value="' + esc(v) + '"></label>';
+      }).join('') + '</div></div>';
+  }
+  screens.own = function () { return ownForm(false); };
+  function ownForm(reg) {
+    var o = st.own || (st.own = { name: '', segment: 'kirana', years: '', need: '', existing: '', method: 'monthly', months: ['', '', '', '', '', '', '', '', '', '', '', ''], bank: ['', '', '', '', '', '', '', '', '', '', '', ''], closed: '', csv: null, csvName: '', error: '' });
     var segChip = function (v) { return '<button class="chip' + (o.segment === v ? ' on' : '') + '" data-act="ownSeg" data-val="' + v + '">' + segC(v) + '</button>'; };
     var mChip = function (v, l) { return '<button class="chip' + (o.method === v ? ' on' : '') + '" data-act="ownMethod" data-val="' + v + '">' + l + '</button>'; };
     var monthNames = ['Dec 2025', 'Jan 2026', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov 2026'];
@@ -363,7 +388,16 @@
       return '<label class="field" style="font-weight:500">' + monthNames[i] + '<input class="input own-month" data-i="' + i + '" inputmode="numeric" placeholder="₹" value="' + esc(v) + '"></label>';
     }).join('');
     return frame(
-      '<div style="display:flex;flex-direction:column;gap:6px"><h1>' + t('ownTitle') + '</h1><p class="muted">' + t('ownSub') + '</p></div>' +
+      (reg
+        ? '<div style="display:flex;flex-direction:column;gap:6px"><h1>' + t('regTitle') + '</h1><p class="muted">' + t(st.regFinish ? 'regFinishSub' : 'regSub') + '</p></div>' +
+          '<div class="note blue">' + t('regNote') + '</div>' +
+          (st.regFinish ? '' :
+            '<label class="field">' + t('email') + '<input class="input own-f" data-k="email" type="email" autocomplete="email" value="' + esc(o.email || '') + '"></label>' +
+            '<label class="field">' + t('pwNew') + '<input class="input own-f" data-k="password" type="password" autocomplete="new-password" value="' + esc(o.password || '') + '"></label>') +
+          '<label class="field">' + t('ownerName') + '<input class="input own-f" data-k="owner" autocomplete="name" value="' + esc(o.owner || '') + '"></label>' +
+          '<label class="field">' + t('areaLabel') + '<input class="input own-f" data-k="area" value="' + esc(o.area || '') + '" placeholder="' + t('areaEg') + '"></label>' +
+          '<label class="field">' + t('qPurpose') + '<input class="input own-f" data-k="purpose" value="' + esc(o.purpose || '') + '"></label>'
+        : '<div style="display:flex;flex-direction:column;gap:6px"><h1>' + t('ownTitle') + '</h1><p class="muted">' + t('ownSub') + '</p></div>') +
       '<label class="field">' + t('shopName') + '<input class="input own-f" data-k="name" value="' + esc(o.name) + '" placeholder="' + t('shopNameEg') + '"></label>' +
       '<div class="field" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)">' + t('shopType') + '<div class="chips">' + segChip('kirana') + segChip('pharmacy') + segChip('wholesale') + '</div></div>' +
       '<div class="row2"><label class="field" style="flex:1">' + t('yearsRunning') + '<input class="input own-f" data-k="years" inputmode="numeric" value="' + esc(o.years) + '"></label>' +
@@ -372,26 +406,31 @@
       '<div class="field" style="display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--ink-2)">' + t('yourSales') + '<div class="chips">' + mChip('monthly', t('type12')) + mChip('csv', t('uploadCsv')) + '</div></div>' +
       (o.method === 'monthly'
         ? '<div class="small">' + t('monthlyHint') + '</div><div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px">' + monthInputs + '</div>' +
+          (reg ? bankSection(o, monthNames) : '') +
           '<label class="field">' + t('daysClosed') + '<input class="input own-f" data-k="closed" inputmode="numeric" value="' + esc(o.closed) + '" placeholder="' + t('daysClosedEg') + '"></label>' +
           '<p class="small">' + t('monthlyEstimate') + '</p>'
         : '<div class="small">' + t('csvHint') + '</div>' +
           '<input type="file" id="ownCsv" accept=".csv,text/csv" class="input" style="padding:10px">' +
           (o.csvName ? '<div class="note blue">' + t('loaded', { file: esc(o.csvName) }) + '</div>' : '') +
           '<pre class="small" style="background:var(--bg);padding:10px;border-radius:8px;overflow-x:auto;margin:0">week,sales,days_closed,customers\n2025-12-01,18500,0,62\n2025-12-08,17200,1,58</pre>') +
-      (o.error ? '<div class="note amber">' + esc(o.error) + '</div>' : '') +
-      '<button class="btn" data-act="ownSave">' + t('scoreMyShop') + '</button>' +
-      '<p class="small">' + t('calibrated') + '</p>'
+      (o.error ? '<div class="note amber" role="alert">' + esc(o.error) + '</div>' : '') +
+      (reg
+        ? '<button class="btn" data-act="regSave"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? t('regBusy') : t('regSubmit')) + '</button>' +
+          '<p class="small">' + t('regSmall') + '</p>'
+        : '<button class="btn" data-act="ownSave">' + t('scoreMyShop') + '</button>' +
+          '<p class="small">' + t('calibrated') + '</p>')
     );
-  };
+  }
 
   function num(v) { var n = parseFloat(String(v || '').replace(/[^0-9.]/g, '')); return isNaN(n) ? null : n; }
   function readOwnInputs() {
     var o = st.own; if (!o) return;
     Array.prototype.forEach.call(root.querySelectorAll('.own-f'), function (el) { o[el.getAttribute('data-k')] = el.value; });
     Array.prototype.forEach.call(root.querySelectorAll('.own-month'), function (el) { o.months[Number(el.getAttribute('data-i'))] = el.value; });
+    Array.prototype.forEach.call(root.querySelectorAll('.own-bank'), function (el) { o.bank[Number(el.getAttribute('data-i'))] = el.value; });
   }
-  function buildOwn() {
-    var o = st.own, weeks = [];
+  function buildOwn(withBank) {
+    var o = st.own, weeks = [], bankWeeks = [];
     var start = new Date(Date.UTC(2025, 11, 1));
     var wk = function (i) { return new Date(start.getTime() + i * 7 * 86400000).toISOString().slice(0, 10); };
     if (o.method === 'monthly') {
@@ -404,6 +443,17 @@
         var mth = Math.min(11, Math.floor(i * 12 / 52));
         var z = Math.round(closed * 12 / 52 * (i + 1)) - Math.round(closed * 12 / 52 * i);
         weeks.push({ week: wk(i), sales: Math.round(vals[mth] * 12 / 52), zeroDays: Math.min(7, z), payers: null });
+      }
+      // bank deposits for the months before the first Paytm month (registration only)
+      if (withBank && o.bank) {
+        var bv = o.bank.slice(0, first).map(num);
+        var bf = bv.findIndex(function (v) { return v !== null && v > 0; });
+        if (bf >= 0) {
+          if (bv.slice(bf).some(function (v) { return v === null; })) throw new Error(t('errBankFill'));
+          for (var j = Math.ceil(bf * 52 / 12); j < Math.ceil(first * 52 / 12); j++) {
+            bankWeeks.push({ week: wk(j), sales: Math.round(bv[Math.min(11, Math.floor(j * 12 / 52))] * 12 / 52), zeroDays: 0, payers: null, source: 'bank' });
+          }
+        }
       }
     } else {
       if (!o.csv) throw new Error(t('errNoCsv'));
@@ -421,7 +471,7 @@
       id: 'own', owner: t('ownYou'), shop: o.name || t('ownMyShop'), segment: o.segment, area: t('ownArea'), paytmSince: t('ownSince'),
       years: num(o.years) || 0, need: num(o.need) || 50000, purpose: t('ownPurpose'), language: I.name(st.lang),
       existingLoan: existing ? { what: t('ownLoan'), amount: 0, monthly: existing } : null,
-      registration: 'Not yet', bureau: t('ownBureau'), weeks: weeks, estimated: o.method === 'monthly', bankWeeks: null
+      registration: 'Not yet', bureau: t('ownBureau'), weeks: weeks, estimated: o.method === 'monthly', bankWeeks: bankWeeks.length ? bankWeeks : null
     };
     D.merchants = D.merchants.filter(function (x) { return x.id !== 'own'; }).concat([m]);
     return m;
@@ -449,6 +499,7 @@
       '<div class="table">' + table + '</div>' +
       '<label class="check"><input type="checkbox" data-act="understood"' + (st.understood ? ' checked' : '') + '> ' + t('understood') + '</label>' +
       (SB && m.id === 'own' ? '<div class="note amber">' + t('ownNoApply') + '</div>' :
+      !canApply(m) ? '<div class="note amber">' + t(m.status === 'rejected' ? 'rejectedApply' : 'pendingApply') + '</div>' :
       '<button class="btn" data-act="apply"' + (st.understood ? '' : ' disabled') + '>' + t('apply') + ' · ' + q.name + '</button>') +
       '<p class="small">' + t('applyNote', { lender: q.name }) + '</p>'
     );
@@ -483,19 +534,24 @@
     switch (act) {
       case 'back': back(); break;
       case 'go': go(el.getAttribute('data-to')); if (SB && el.getAttribute('data-to') === 'myapps') S.refresh().then(render); break;
-      case 'lang': st.lang = el.getAttribute('data-lang'); remember(); go('login'); break;
+      case 'lang':
+        st.lang = el.getAttribute('data-lang'); remember();
+        // Already signed in (shared database): go straight to the shop, or to finishing registration.
+        var who = SB && S.me();
+        if (who && who.role === 'unregistered') st.regFinish = true;
+        go(who && who.role === 'merchant' ? 'shop' : who && who.role === 'unregistered' ? 'signup' : 'login'); break;
       case 'merchant': st.mid = val; resetJourney(); remember(); render(); break;
       case 'loan': st.loanOverride = val === 'yes'; readShop(); render(); break;
       case 'reg': st.regOverride = val; readShop(); render(); break;
       case 'toConsent': readShop(); st.declined = false; go('consent'); break;
-      case 'decline': st.declined = true; S.log(m.id, 'Consent declined', 'Shown in ' + I.name(st.lang)); render(); break;
+      case 'decline': st.declined = true; log(m.id, 'Consent declined', 'Shown in ' + I.name(st.lang)); render(); break;
       case 'agree':
         st.consentId = S.newId('CNS');
         var until = new Date(Date.now() + 90 * 86400000).toISOString().slice(0, 10);
-        S.add('consents', { id: st.consentId, merchantId: m.id, data: 'Business profile; Paytm sales totals', purpose: 'Loan assessment', language: I.name(st.lang), at: S.now(), validUntil: until });
-        S.log(m.id, 'Consent given (' + st.consentId + ')', 'Shown in ' + I.name(st.lang));
+        if (!ownShared()) S.add('consents', { id: st.consentId, merchantId: m.id, data: 'Business profile; Paytm sales totals', purpose: 'Loan assessment', language: I.name(st.lang), at: S.now(), validUntil: until });
+        log(m.id, 'Consent given (' + st.consentId + ')', 'Shown in ' + I.name(st.lang));
         go(isThin() ? (m.bankWeeks ? 'bank' : 'thinOwn') : 'sales'); break;
-      case 'bankYes': st.bankAdded = true; S.log(m.id, 'Bank data consent given', 'Account Aggregator, simulated'); go('sales'); break;
+      case 'bankYes': st.bankAdded = true; log(m.id, 'Bank data consent given', 'Account Aggregator, simulated'); go('sales'); break;
       case 'bankNo': st.bankLater = true; render(); break;
       case 'why': st.showWhy = !st.showWhy; render(); break;
       case 'ownSeg': readOwnInputs(); st.own.segment = val; render(); break;
@@ -514,12 +570,38 @@
           mode: q.mode, each: Math.round(q.each), repayment: inr(q.each).replace('₹', 'Rs ') + (q.mode === 'weekly' ? ' a week' : ' a day'), apr: Math.round(q.apr * 10) / 10, totalCost: Math.round(q.totalCost),
           consentId: st.consentId || '-', status: S.STATUS.submitted, at: S.now(), history: [],
           snapshot: E.makeSnapshot(m, sc, oo, existingMonthly()) });
-        S.log(m.id, 'Applied to ' + q.name, inr(q.amount).replace('₹', 'Rs ') + ' at ' + q.apr.toFixed(1) + '% APR' + (existingMonthly() ? ', existing loan counted' : ''));
+        log(m.id, 'Applied to ' + q.name, inr(q.amount).replace('₹', 'Rs ') + ' at ' + q.apr.toFixed(1) + '% APR' + (existingMonthly() ? ', existing loan counted' : ''));
         st.appId = a.id; go('applied'); break;
       case 'cancel':
         S.act(st.appId, { status: S.STATUS.cancelled }, { title: 'Cancelled by you in cooling-off', text: 'No fee or penalty', by: m.id, toMerchant: true });
-        S.log(m.id, 'Cancelled in cooling-off', 'No fee or penalty'); render(); break;
-      case 'login': st.mid = val; resetJourney(); remember(); S.log(val, 'Signed in (demo)', 'Merchant app'); st.history = []; st.screen = 'shop'; render(); break;
+        log(m.id, 'Cancelled in cooling-off', 'No fee or penalty'); render(); break;
+      case 'bankOpen': readOwnInputs(); st.own.bankOpen = true; render(); break;
+      case 'regStart': st.regFinish = false; st.own = st.own || null; if (st.own) st.own.error = ''; go('signup'); break;
+      case 'regSave':
+        readOwnInputs();
+        var o2 = st.own, shopM;
+        try {
+          if (!st.regFinish) {
+            if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(o2.email || '')) throw new Error(t('errEmail'));
+            if (String(o2.password || '').length < 8) throw new Error(t('errPwShort'));
+          }
+          if (!String(o2.owner || '').trim()) throw new Error(t('errOwner'));
+          if (!String(o2.name || '').trim()) throw new Error(t('errShopName'));
+          shopM = buildOwn(true);
+          if (shopM.weeks.length + (shopM.bankWeeks || []).length < E.RULES.minWeeksPaytm) throw new Error(t('regNeedMonths'));
+        } catch (err) { o2.error = err.message; render(); break; }
+        o2.error = ''; st.busy = true; render();
+        var payload = { owner: o2.owner.trim(), shop: o2.name.trim(), segment: o2.segment, area: (o2.area || '').trim(), years: shopM.years, need: shopM.need,
+          purpose: (o2.purpose || '').trim(), existing_monthly: num(o2.existing) || 0, language: I.name(st.lang),
+          weeks: shopM.weeks.map(function (w) { return { week: w.week, sales: Math.round(w.sales), zeroDays: w.zeroDays || 0, payers: w.payers === null || w.payers === undefined ? '' : Math.round(w.payers) }; }),
+          bank_weeks: (shopM.bankWeeks || []).map(function (w) { return { week: w.week, sales: Math.round(w.sales), zeroDays: 0 }; }) };
+        (st.regFinish ? Promise.resolve() : S.signUp(o2.email.trim(), o2.password).then(function () { st.regFinish = true; }))
+          .then(function () { return S.registerShop(payload); })
+          .then(function (p) {
+            st.busy = false; o2.password = ''; st.mid = p.merchant_id; resetJourney(); remember(); st.history = []; st.screen = 'shop'; render(); window.scrollTo(0, 0);
+          }).catch(function (err) { st.busy = false; o2.error = t('errSignIn', { msg: (err && err.message) || err }); render(); });
+        break;
+      case 'login': st.mid = val; resetJourney(); remember(); log(val, 'Signed in (demo)', 'Merchant app'); st.history = []; st.screen = 'shop'; render(); break;
       case 'signout': st.history = []; resetJourney(); st.pickEmail = null; st.loginError = ''; st.screen = 'login'; S.signOut().then(render); render(); break;
       case 'pick': if (st.pickEmail !== val) { st.pickEmail = val; st.loginError = ''; render(); var pw = document.getElementById('pw'); if (pw) pw.focus(); } break;
       case 'sbLogin':
@@ -528,18 +610,19 @@
         st.busy = true; st.loginError = ''; render();
         S.signIn(val, pwv).then(function (p) {
           st.busy = false;
+          if (p && p.role === 'unregistered') { st.regFinish = true; st.history = []; st.screen = 'signup'; render(); return; }
           if (!p || p.role !== 'merchant') { st.loginError = t('errStaff'); S.signOut(); render(); return; }
-          st.mid = p.merchant_id; resetJourney(); remember(); S.log(p.merchant_id, 'Signed in', 'Merchant app'); st.history = []; st.screen = 'shop'; render();
+          st.mid = p.merchant_id; resetJourney(); remember(); log(p.merchant_id, 'Signed in', 'Merchant app'); st.history = []; st.screen = 'shop'; render();
         }).catch(function (err) { st.busy = false; st.loginError = t('errSignIn', { msg: (err && err.message) || err }); render(); });
         break;
       case 'docsSent':
         S.act(el.getAttribute('data-id'), { status: S.STATUS.docsSent }, { title: 'Documents sent', text: 'Simulated upload', by: m.id, toMerchant: true });
-        S.log(m.id, 'Documents sent for ' + el.getAttribute('data-id'), 'Simulated upload'); render(); break;
+        log(m.id, 'Documents sent for ' + el.getAttribute('data-id'), 'Simulated upload'); render(); break;
       case 'cancelApp':
         var ap = S.all().applications.filter(function (x) { return x.id === el.getAttribute('data-id'); })[0];
         var nst = S.isOpen(ap.status) ? S.STATUS.withdrawn : S.STATUS.cancelled;
         S.act(ap.id, { status: nst }, { title: nst === S.STATUS.withdrawn ? 'Withdrawn by you' : 'Cancelled by you in cooling-off', text: 'No fee or penalty', by: m.id, toMerchant: true });
-        S.log(m.id, nst + ' (' + ap.id + ')', 'No fee or penalty'); render(); break;
+        log(m.id, nst + ' (' + ap.id + ')', 'No fee or penalty'); render(); break;
       case 'withdraw': S.withdrawConsent(el.getAttribute('data-id'), m.id); render(); break;
       case 'restart': st.history = []; resetJourney(); st.declined = false; st.bankLater = false; st.screen = 'shop'; render(); break;
     }
@@ -577,5 +660,6 @@
   render();
   if (SB) S.restore().then(function (p) {
     if (p && p.role === 'merchant') { st.mid = p.merchant_id; remember(); }
+    if (p && p.role === 'unregistered') st.regFinish = true;
   }).catch(function () {});
 })();

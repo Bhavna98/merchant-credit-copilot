@@ -28,7 +28,8 @@
   }
   function load() { var x = localStorage.getItem(DB_KEY); if (x) return JSON.parse(x); var d = fresh(); save(d); return d; }
   function save(d) { localStorage.setItem(DB_KEY, JSON.stringify(d)); }
-  function me() { var e = sessionStorage.getItem(SES_KEY); if (!e) return null; return load().profiles.filter(function (p) { return p.email === e; })[0] || null; }
+  function me() { var e = sessionStorage.getItem(SES_KEY); if (!e) return null; return load().profiles.filter(function (p) { return p.email === e; })[0] || { email: e, user_id: 'u-' + e, role: null }; }
+  function hasSession() { return !!sessionStorage.getItem(SES_KEY); }
   // Row filters imitating schema.sql
   function visible(table, rows, p) {
     if (!p) return [];
@@ -54,7 +55,16 @@
     function run() {
       var db = load(), p = me();
       if (!p) return { data: null, error: { message: 'not signed in' } };
-      if (q.op === 'insert') { var r = Array.isArray(q.row) ? q.row : [q.row]; db[table] = db[table].concat(r); save(db); return { data: r, error: null }; }
+      if (q.op === 'insert') {
+        var r = Array.isArray(q.row) ? q.row : [q.row];
+        if (!p.role) return { data: null, error: { message: 'permission denied for table ' + table } };
+        if (table === 'applications') {
+          var mm = db.merchants.filter(function (x) { return x.id === r[0].merchant_id; })[0];
+          if (!mm || (mm.status || 'verified') !== 'verified') return { data: null, error: { message: 'This shop is awaiting Paytm verification, so it cannot apply yet.' } };
+          r[0].snapshot = Object.assign({}, r[0].snapshot, { selfDeclared: !!mm.self_registered });
+        }
+        db[table] = db[table].concat(r); save(db); return { data: r, error: null };
+      }
       var rows = visible(table, db[table], p).filter(function (r) { return q.filters.every(function (f) { return r[f[0]] === f[1]; }); });
       if (q.op === 'update') {
         if (table === 'applications' && p.role === 'admin') rows = []; // no update policy for admins
@@ -77,14 +87,47 @@
     createClient: function () {
       return {
         from: from,
+        rpc: function (fn, args) {
+          var db = load(), p = me();
+          if (!p) return Promise.resolve({ data: null, error: { message: 'Sign in first.' } });
+          if (fn === 'register_merchant') {
+            if (p.role) return Promise.resolve({ data: null, error: { message: 'This account already has a profile.' } });
+            var x = args.p, id = 'shop-' + Math.random().toString(36).slice(2, 8);
+            if (!x.weeks || !x.weeks.length || x.weeks.length + (x.bank_weeks || []).length < 26) return Promise.resolve({ data: null, error: { message: 'Enter at least 6 months of sales (26 to 104 weeks).' } });
+            db.merchants.push({ id: id, owner: x.owner, shop: x.shop, segment: x.segment, area: x.area, paytm_since: 'December 2026', years: x.years, need: x.need, purpose: x.purpose, language: x.language,
+              existing_loan: x.existing_monthly ? { what: 'Declared loan', amount: 0, monthly: x.existing_monthly } : null, registration: 'Not yet', bureau: 'Not checked yet', status: 'pending', self_registered: true, created_at: new Date().toISOString() });
+            x.weeks.forEach(function (w) { db.weekly_sales.push({ merchant_id: id, week_start: w.week, source: 'paytm', sales: w.sales, zero_days: w.zeroDays, payers: w.payers === '' ? null : w.payers }); });
+            (x.bank_weeks || []).forEach(function (w) { db.weekly_sales.push({ merchant_id: id, week_start: w.week, source: 'bank', sales: w.sales, zero_days: 0, payers: null }); });
+            db.profiles.push({ user_id: p.user_id, email: p.email, role: 'merchant', merchant_id: id, lender_id: null, display_name: x.owner });
+            db.audit_log.push({ at: new Date().toISOString(), actor: id, event: 'New shop registered', detail: x.shop });
+            save(db); return Promise.resolve({ data: id, error: null });
+          }
+          if (fn === 'review_merchant') {
+            if (p.role !== 'admin') return Promise.resolve({ data: null, error: { message: 'Only Paytm can verify shops.' } });
+            var m = db.merchants.filter(function (z) { return z.id === args.p_id; })[0];
+            if (!m || m.status !== 'pending') return Promise.resolve({ data: null, error: { message: 'This shop has already been reviewed.' } });
+            if (args.p_decision === 'rejected' && !String(args.p_note || '').trim()) return Promise.resolve({ data: null, error: { message: 'A rejection needs a reason.' } });
+            m.status = args.p_decision; m.review_note = args.p_note || null; m.reviewed_by = p.display_name; m.reviewed_at = new Date().toISOString();
+            db.audit_log.push({ at: m.reviewed_at, actor: 'meera', event: args.p_decision === 'verified' ? 'Shop verified' : 'Shop rejected', detail: m.shop });
+            save(db); return Promise.resolve({ data: null, error: null });
+          }
+          return Promise.resolve({ data: null, error: { message: 'unknown function ' + fn } });
+        },
         auth: {
+          signUp: function (c) {
+            var db = load(); db.users = db.users || {};
+            if (db.users[c.email] || db.profiles.some(function (p) { return p.email === c.email; })) return Promise.resolve({ data: {}, error: { message: 'User already registered' } });
+            db.users[c.email] = c.password; save(db); sessionStorage.setItem(SES_KEY, c.email);
+            return Promise.resolve({ data: { session: {} }, error: null });
+          },
           signInWithPassword: function (c) {
-            var ok = c.password === 'Demo@2026' && load().profiles.some(function (p) { return p.email === c.email; });
+            var db0 = load();
+            var ok = (c.password === 'Demo@2026' && db0.profiles.some(function (p) { return p.email === c.email; })) || (db0.users && db0.users[c.email] === c.password);
             if (ok) sessionStorage.setItem(SES_KEY, c.email);
             return Promise.resolve(ok ? { data: {}, error: null } : { data: {}, error: { message: 'Invalid login credentials' } });
           },
           getUser: function () { var p = me(); return Promise.resolve({ data: { user: p ? { id: p.user_id, email: p.email } : null } }); },
-          getSession: function () { return Promise.resolve({ data: { session: me() ? {} : null } }); },
+          getSession: function () { return Promise.resolve({ data: { session: hasSession() ? {} : null } }); },
           signOut: function () { sessionStorage.removeItem(SES_KEY); return Promise.resolve({}); }
         }
       };

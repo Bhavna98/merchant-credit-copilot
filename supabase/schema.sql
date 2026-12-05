@@ -6,7 +6,10 @@
 -- Who can see what (Row Level Security):
 --   merchant : own profile, own sales, own consents, own applications, merchant-visible history
 --   lender   : only applications sent to that lender (with the assessment snapshot), and their history
---   admin    : read-only view of everything for monitoring; cannot change any lender decision
+--   admin    : read-only view of everything for monitoring; cannot change any lender decision.
+--              The admin (Paytm) verifies or rejects shops that registered themselves.
+-- New merchants can register themselves (register_merchant). Their shop is "pending" until Paytm
+-- verifies it, and the database refuses applications from shops that are not verified.
 -- Women-led status lives in its own table (merchant_declarations) that lenders cannot read,
 -- and the credit engine never uses it.
 -- =====================================================================
@@ -17,7 +20,7 @@ drop table if exists public.application_events, public.applications, public.cons
 drop function if exists public.my_role(), public.my_merchant(), public.my_lender(),
   public.link_demo_account(), public.guard_application_update(), public.lender_can_see_merchant(text),
   public.my_actor(), public.stamp_actor(), public.stamp_event_author(), public.repayment(integer, numeric, integer, text),
-  public.check_new_application() cascade;
+  public.check_new_application(), public.register_merchant(jsonb), public.review_merchant(text, text, text) cascade;
 
 -- ---------- People ----------
 -- Demo accounts: which sign-in email is which person. When you add a user with one of these
@@ -46,7 +49,11 @@ create table public.merchants (
   id text primary key, owner text not null, shop text not null, segment text not null
     check (segment in ('kirana', 'pharmacy', 'wholesale')),
   area text, paytm_since text, years integer, need integer, purpose text, language text,
-  existing_loan jsonb, registration text, bureau text
+  existing_loan jsonb, registration text, bureau text,
+  -- Shops that registered themselves start as 'pending' until Paytm verifies them. Demo shops are 'verified'.
+  status text not null default 'verified' check (status in ('pending', 'verified', 'rejected')),
+  self_registered boolean not null default false,       -- sales were typed in by the merchant (self-declared)
+  created_at timestamptz not null default now(), reviewed_at timestamptz, reviewed_by text, review_note text
 );
 
 -- Optional, self-declared. Kept apart from everything the credit engine reads.
@@ -175,6 +182,12 @@ begin
   select * into l from public.lenders where id = new.lender_id;
   if l.id is null then raise exception 'Unknown lender.'; end if;
   new.lender := l.name;
+  if coalesce((select status from public.merchants where id = new.merchant_id), 'pending') <> 'verified' then
+    raise exception 'This shop is awaiting Paytm verification, so it cannot apply yet.';
+  end if;
+  -- lenders are told when the sales were typed in by the merchant rather than taken from Paytm
+  new.snapshot := jsonb_set(new.snapshot, '{selfDeclared}',
+    to_jsonb(coalesce((select self_registered from public.merchants where id = new.merchant_id), false)));
   if new.amount < l.min_amount or new.amount > l.max_amount then
     raise exception 'Amount is outside % limits.', l.name;
   end if;
@@ -243,6 +256,75 @@ begin
 end $$;
 create trigger guard_application_update before update on public.applications
   for each row execute function public.guard_application_update();
+
+-- ---------- New merchants register themselves; Paytm verifies them ----------
+-- Called by a signed-in user with no profile yet. Creates the shop (status 'pending'), its weekly sales
+-- and the user's merchant profile, in one step. Everything is checked here, not in the browser.
+create function public.register_merchant(p jsonb) returns text language plpgsql security definer set search_path = public as $$
+declare uid uuid := auth.uid(); mid text; w jsonb; n int; nb int; e text;
+begin
+  if uid is null then raise exception 'Sign in first.'; end if;
+  if exists (select 1 from public.profiles where user_id = uid) then raise exception 'This account already has a profile.'; end if;
+  if coalesce(trim(p->>'owner'), '') = '' or coalesce(trim(p->>'shop'), '') = '' then raise exception 'Enter your name and your shop name.'; end if;
+  if length(p->>'owner') > 80 or length(p->>'shop') > 80 or length(coalesce(p->>'area', '')) > 80 or length(coalesce(p->>'purpose', '')) > 120 then
+    raise exception 'A name or text is too long.';
+  end if;
+  if coalesce(p->>'segment', '') not in ('kirana', 'pharmacy', 'wholesale') then raise exception 'Choose a type of shop.'; end if;
+  -- Paytm sales, plus (for shops with under 6 months on Paytm) bank deposits for the months before.
+  n := jsonb_array_length(coalesce(p->'weeks', '[]'::jsonb));
+  nb := jsonb_array_length(coalesce(p->'bank_weeks', '[]'::jsonb));
+  if n < 1 or n > 104 or nb > 104 or n + nb < 26 then
+    raise exception 'Enter at least 6 months in total (Paytm sales plus bank deposits).';
+  end if;
+  if n >= 26 and nb > 0 then raise exception 'Bank deposits are only for shops with under 6 months on Paytm.'; end if;
+  if (select count(*) from public.merchants where self_registered and status = 'pending') >= 50 then
+    raise exception 'Too many shops are waiting for verification. Try again later.';
+  end if;
+  select email into e from auth.users where id = uid;
+  mid := 'shop-' || substr(md5(random()::text || clock_timestamp()::text), 1, 6);
+  insert into public.merchants (id, owner, shop, segment, area, paytm_since, years, need, purpose, language,
+                                existing_loan, registration, bureau, status, self_registered)
+  values (mid, trim(p->>'owner'), trim(p->>'shop'), p->>'segment', nullif(trim(p->>'area'), ''), to_char(now(), 'FMMonth YYYY'),
+          least(greatest(coalesce((p->>'years')::int, 0), 0), 80), least(greatest(coalesce((p->>'need')::int, 50000), 1000), 1000000),
+          nullif(trim(p->>'purpose'), ''), p->>'language',
+          case when coalesce((p->>'existing_monthly')::int, 0) > 0
+               then jsonb_build_object('what', 'Declared loan', 'amount', 0, 'monthly', least((p->>'existing_monthly')::int, 1000000)) end,
+          'Not yet', 'Not checked yet', 'pending', true);
+  for w in select * from jsonb_array_elements(p->'weeks') loop
+    insert into public.weekly_sales (merchant_id, week_start, source, sales, zero_days, payers)
+    values (mid, (w->>'week')::date, 'paytm', least(greatest((w->>'sales')::numeric, 0), 10000000)::int,
+            least(greatest(coalesce((w->>'zeroDays')::int, 0), 0), 7), nullif(w->>'payers', '')::int)
+    on conflict do nothing;
+  end loop;
+  for w in select * from jsonb_array_elements(coalesce(p->'bank_weeks', '[]'::jsonb)) loop
+    insert into public.weekly_sales (merchant_id, week_start, source, sales, zero_days, payers)
+    values (mid, (w->>'week')::date, 'bank', least(greatest((w->>'sales')::numeric, 0), 10000000)::int,
+            least(greatest(coalesce((w->>'zeroDays')::int, 0), 0), 7), null)
+    on conflict do nothing;
+  end loop;
+  insert into public.profiles (user_id, email, role, merchant_id, display_name) values (uid, e, 'merchant', mid, trim(p->>'owner'));
+  insert into public.audit_log (actor, event, detail) values (mid, 'New shop registered', trim(p->>'shop') || ', ' || n || ' weeks of self-declared sales' || case when nb > 0 then ' and ' || nb || ' weeks of bank deposits' else '' end);
+  return mid;
+end $$;
+
+-- Paytm (admin) verifies or rejects a self-registered shop. Rejection needs a reason.
+create function public.review_merchant(p_id text, p_decision text, p_note text) returns void language plpgsql security definer set search_path = public as $$
+declare m public.merchants;
+begin
+  if public.my_role() is distinct from 'admin' then raise exception 'Only Paytm can verify shops.'; end if;
+  select * into m from public.merchants where id = p_id;
+  if m.id is null or not m.self_registered then raise exception 'Unknown self-registered shop.'; end if;
+  if m.status <> 'pending' then raise exception 'This shop has already been reviewed.'; end if;
+  if p_decision not in ('verified', 'rejected') then raise exception 'Choose verify or reject.'; end if;
+  if p_decision = 'rejected' and coalesce(trim(p_note), '') = '' then raise exception 'A rejection needs a reason.'; end if;
+  update public.merchants set status = p_decision, reviewed_at = now(), review_note = nullif(trim(p_note), ''),
+    reviewed_by = (select display_name from public.profiles where user_id = auth.uid()) where id = p_id;
+  insert into public.audit_log (actor, event, detail)
+  values (public.my_actor(), case when p_decision = 'verified' then 'Shop verified' else 'Shop rejected' end,
+          m.shop || ' (' || p_id || ')' || coalesce(': ' || nullif(trim(p_note), ''), ''));
+end $$;
+revoke all on function public.register_merchant(jsonb), public.review_merchant(text, text, text) from public, anon;
+grant execute on function public.register_merchant(jsonb), public.review_merchant(text, text, text) to authenticated;
 
 -- ---------- Row Level Security ----------
 alter table public.demo_accounts enable row level security;          -- no policies: not readable from the website

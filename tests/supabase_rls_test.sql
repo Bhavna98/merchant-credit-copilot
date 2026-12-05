@@ -173,6 +173,124 @@ do $$ begin
   assert (select status from public.applications where id = 'APP-1002') = 'Rejected', 'admin could not override the lender';
 end $$;
 
+
+-- ---------- New merchant registers; Paytm verifies ----------
+insert into auth.users (email) values ('newshop@example.org'), ('stranger@example.org');
+reset role;
+do $$ begin
+  assert (select count(*) from public.profiles where email = 'newshop@example.org') = 0, 'a non-demo sign-up gets no profile by itself';
+end $$;
+select pg_temp.sign_in('newshop@example.org');
+set role authenticated;
+do $$ begin
+  assert (select count(*) from public.merchants) = 0, 'unregistered user sees no shops';
+  assert (select count(*) from public.applications) = 0, 'unregistered user sees no applications';
+end $$;
+-- too little history is refused
+do $$ begin
+  begin
+    perform public.register_merchant('{"owner":"Raju","shop":"Raju Kirana","segment":"kirana","weeks":[{"week":"2026-01-05","sales":10000}]}');
+    raise exception 'FAIL: one week of sales accepted';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+select public.register_merchant(jsonb_build_object('owner', 'Raju Yadav', 'shop', 'Raju Kirana', 'segment', 'kirana', 'area', 'Thane',
+  'years', 5, 'need', 40000, 'language', 'Hindi',
+  'weeks', (select jsonb_agg(jsonb_build_object('week', (date '2025-12-01' + 7 * i)::text, 'sales', 30000 + 500 * (i % 4), 'zeroDays', 0)) from generate_series(0, 51) i))) as new_id \gset
+do $$ begin
+  assert (select count(*) from public.merchants) = 1, 'new merchant sees own shop';
+  assert (select status from public.merchants) = 'pending', 'new shop starts pending';
+  assert (select count(*) from public.weekly_sales) = 52, 'sales saved';
+  assert (select role from public.profiles) = 'merchant', 'profile created as merchant';
+end $$;
+-- cannot register twice
+do $$ begin
+  begin
+    perform public.register_merchant('{"owner":"x","shop":"y","segment":"kirana","weeks":[]}');
+    raise exception 'FAIL: registered twice';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+-- cannot verify itself, cannot apply while pending
+do $$ begin
+  begin perform public.review_merchant(public.my_merchant(), 'verified', ''); raise exception 'FAIL: merchant verified itself';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+insert into public.consents (id, merchant_id, data, purpose) values ('CNS-N1', :'new_id', 'test', 'Loan assessment');
+do $$ begin
+  begin
+    insert into public.applications (id, merchant_id, lender_id, lender, amount, requested, mode, each_amount, repayment, apr, consent_id, snapshot)
+      values ('APP-N0', public.my_merchant(), 'tejora', 'Tejora Finance', 20000, 20000, 'daily', 115, 'x', 30.4, 'CNS-N1', '{"band":"B","room":{"daily":999,"weekly":9999}}');
+    raise exception 'FAIL: pending shop applied';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+reset role;
+
+-- a lender cannot verify, and cannot see the pending shop
+select pg_temp.sign_in('rahul.arvesh@example.com');
+set role authenticated;
+do $$ begin
+  assert (select count(*) from public.merchants where self_registered) = 0, 'lender cannot see pending shops';
+  begin perform public.review_merchant((select id from public.merchants limit 1), 'verified', ''); raise exception 'FAIL: lender verified a shop';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+reset role;
+
+-- Paytm admin: sees it, must give a reason to reject, verifies it
+select pg_temp.sign_in('meera.paytm@example.com');
+set role authenticated;
+do $$ begin
+  assert (select count(*) from public.merchants where status = 'pending') = 1, 'admin sees the pending shop';
+  begin perform public.review_merchant((select id from public.merchants where status = 'pending'), 'rejected', ' '); raise exception 'FAIL: rejected without reason';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+select public.review_merchant(:'new_id', 'verified', 'KYC checked (simulated)');
+do $$ begin
+  assert (select status from public.merchants where id = current_setting('x.nid', true) or self_registered) = 'verified', 'shop verified';
+  assert (select count(*) from public.audit_log where event = 'Shop verified') = 1, 'verification is in the audit log';
+  begin perform public.review_merchant((select id from public.merchants where self_registered), 'rejected', 'changed'); raise exception 'FAIL: reviewed twice';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+reset role;
+
+-- once verified, the shop can apply; the lender is told the sales are self-declared
+select pg_temp.sign_in('newshop@example.org');
+set role authenticated;
+insert into public.applications (id, merchant_id, lender_id, lender, amount, requested, mode, each_amount, repayment, apr, consent_id, snapshot)
+  values ('APP-N1', :'new_id', 'tejora', 'Tejora Finance', 20000, 20000, 'daily', 115, 'x', 30.4, 'CNS-N1', '{"band":"B","room":{"daily":999,"weekly":9999}}');
+do $$ begin
+  assert (select (snapshot->>'selfDeclared')::boolean from public.applications where id = 'APP-N1'), 'lender sees self-declared flag';
+end $$;
+reset role;
+-- a shop with under 6 months on Paytm registers with bank deposits for the months before
+insert into auth.users (email) values ('thinshop@example.org');
+select pg_temp.sign_in('thinshop@example.org');
+set role authenticated;
+do $$ begin
+  begin
+    perform public.register_merchant(jsonb_build_object('owner', 'Asha', 'shop', 'Asha Stores', 'segment', 'kirana',
+      'weeks', (select jsonb_agg(jsonb_build_object('week', (date '2026-08-03' + 7 * i)::text, 'sales', 20000)) from generate_series(0, 11) i)));
+    raise exception 'FAIL: 12 Paytm weeks without bank data accepted';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+select public.register_merchant(jsonb_build_object('owner', 'Asha', 'shop', 'Asha Stores', 'segment', 'kirana',
+  'weeks', (select jsonb_agg(jsonb_build_object('week', (date '2026-08-03' + 7 * i)::text, 'sales', 20000)) from generate_series(0, 11) i),
+  'bank_weeks', (select jsonb_agg(jsonb_build_object('week', (date '2026-01-05' + 7 * i)::text, 'sales', 18000)) from generate_series(0, 29) i)));
+do $$ begin
+  assert (select count(*) from public.weekly_sales where source = 'bank') = 30, 'bank deposits saved as bank data';
+  assert (select count(*) from public.weekly_sales where source = 'paytm') = 12, 'Paytm weeks saved';
+  assert (select status from public.merchants) = 'pending', 'thin shop also waits for Paytm';
+end $$;
+reset role;
+
+-- a stranger without a shop still sees nothing
+select pg_temp.sign_in('stranger@example.org');
+set role authenticated;
+do $$ begin
+  assert (select count(*) from public.merchants) = 0 and (select count(*) from public.applications) = 0, 'stranger sees nothing';
+  begin insert into public.audit_log (actor, event) values ('x', 'y'); raise exception 'FAIL: stranger wrote the audit log';
+  exception when others then if sqlerrm like 'FAIL%' then raise; end if; end;
+end $$;
+reset role;
+
 -- ---------- Not signed in ----------
 select set_config('request.jwt.claim.sub', '', false);
 set role anon;

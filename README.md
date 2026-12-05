@@ -26,10 +26,11 @@ Many kirana stores, pharmacies and wholesalers have years of trading but no cred
 - Shows an illustrative Key Fact Statement and a 3-day cooling-off period.
 - For shops with a short Paytm history, adds bank statements through an Account Aggregator (simulated).
 - *Try your own shop*: enter your own figures and see how the same rules score them.
+- *Register my shop*: a new merchant creates a sign-in and registers a shop. It stays **awaiting Paytm verification** until the Paytm admin verifies it (simulated KYC), and only then can it apply to lenders. A shop with under 6 months on Paytm adds bank deposits for the months before (Account Aggregator, simulated). Lenders are told that its sales were self-declared.
 
 **Back office:**
 - Lender staff see only their own applications. They can ask for documents, approve (also a lower amount) or reject with a reason.
-- A Paytm admin sees monitoring, compliance and revenue pages, read-only.
+- A Paytm admin sees monitoring, compliance and revenue pages, read-only, and verifies or rejects newly registered shops. Paytm can never change a lender's decision.
 
 ## Demo sign-in
 

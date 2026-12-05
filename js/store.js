@@ -118,7 +118,9 @@
       purpose: m.purpose, language: m.language, existingLoan: m.existing_loan, registration: m.registration, bureau: m.bureau,
       weeks: mine.filter(function (w) { return w.source === 'paytm'; }).map(function (w) { return { week: w.week_start, sales: w.sales, zeroDays: w.zero_days, payers: w.payers }; }),
       bankWeeks: bank.length ? bank : null,
-      womenLed: d ? d.women_led : undefined
+      womenLed: d ? d.women_led : undefined,
+      status: m.status || 'verified', selfRegistered: !!m.self_registered, createdAt: m.created_at,
+      reviewedAt: m.reviewed_at, reviewedBy: m.reviewed_by, reviewNote: m.review_note
     };
   }
   function lenderFromDb(l) {
@@ -159,8 +161,8 @@
       if (!user) { me = null; return null; }
       return client.from('profiles').select('*').eq('user_id', user.id).maybeSingle().then(function (p) {
         if (p.error) throw p.error;
-        if (!p.data) throw new Error('This sign-in is not linked to a demo account. Check that its email is in supabase/seed.sql and run seed.sql again.');
-        me = p.data;
+        // A new merchant who signed up but has not registered a shop yet has no profile.
+        me = p.data || { role: 'unregistered', email: user.email };
         return me;
       });
     });
@@ -183,6 +185,29 @@
         if (r.error) throw r.error;
         return loadProfile();
       }).then(function (p) { return pull().then(function () { return p; }); });
+    },
+    // New merchant: create a sign-in (Supabase Auth). "Confirm email" must be off in Supabase for this demo.
+    signUp: function (email, password) {
+      if (mode !== 'supabase') return Promise.reject(new Error('Supabase is not configured.'));
+      return client.auth.signUp({ email: email, password: password }).then(function (r) {
+        if (r.error) throw r.error;
+        if (!r.data || !r.data.session) throw new Error('Account created, but email confirmation is switched on in Supabase. Switch off "Confirm email" (see supabase/SETUP.md) or confirm the email, then sign in.');
+        return loadProfile();
+      });
+    },
+    // Register the signed-in user's shop. The database checks everything and starts it as "pending".
+    registerShop: function (shop) {
+      return client.rpc('register_merchant', { p: shop }).then(function (r) {
+        if (r.error) throw r.error;
+        return loadProfile();
+      }).then(function (p) { return pull().then(function () { return p; }); });
+    },
+    // Paytm admin: verify or reject a self-registered shop.
+    reviewMerchant: function (merchantId, decision, note) {
+      return client.rpc('review_merchant', { p_id: merchantId, p_decision: decision, p_note: note || '' }).then(function (r) {
+        if (r.error) throw r.error;
+        return pull();
+      });
     },
     restore: function () {
       if (mode !== 'supabase') return Promise.resolve(null);

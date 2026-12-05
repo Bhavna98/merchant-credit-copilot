@@ -79,6 +79,17 @@ Each new user is linked to its role automatically by email.
 
 4. Open `index.html`. After choosing a language you should see *"Demo accounts stored in Supabase"* and a password box. Sign in as Imran with `Demo@2026`.
 
+## 5. Let new merchants register (self sign-up)
+
+New shops can register from the merchant app ("Register my shop"). Paytm (Meera) then verifies them in the back office before they can apply. For this to work:
+
+1. In Supabase, open **Authentication → Sign In / Providers** (in some versions **Authentication → Settings**).
+2. Turn **on** "Allow new users to sign up".
+3. Under **Email**, turn **off** "Confirm email". (The demo uses made-up emails, so confirmation mails could never arrive.)
+4. Save.
+
+A person who signs up gets **no access** until they register a shop, and a registered shop can only see its own data. It cannot apply to any lender until Paytm verifies it. To stop new sign-ups at any time (for example after the presentation), turn "Allow new users to sign up" off again.
+
 ## After an update to schema.sql
 
 When a new version of `schema.sql` arrives, run **`schema.sql` and then `seed.sql`** again in the SQL Editor (same as step 2). The 12 sign-in accounts are kept and re-linked automatically; the demo data starts fresh.
@@ -95,7 +106,8 @@ When a new version of `schema.sql` arrives, run **`schema.sql` and then `seed.sq
 |---|---|---|
 | Merchant | Own profile, sales, consents, applications, and messages meant for them | Give/withdraw own consent, apply, send documents, withdraw or cancel own application |
 | Lender | Only applications sent to that lender, with the assessment snapshot | Request documents, approve (same or lower amount), reject with a reason, add remarks |
-| Paytm admin | Everything, read-only, including the audit log and women-led totals | Nothing about applications: cannot override a lender |
+| Paytm admin | Everything, read-only, including the audit log and women-led totals | Verify or reject self-registered shops (with a reason). Nothing about applications: cannot override a lender |
+| New merchant (self sign-up) | Own shop, sales, consents and applications only | Register one shop; apply only after Paytm verifies it |
 | Not signed in | Nothing | Nothing |
 
 Lenders cannot read raw sales or the women-led field. These rules are tested in `tests/supabase_rls_test.sql`.
