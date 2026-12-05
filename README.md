@@ -5,7 +5,7 @@
 Course project for *Fintech and the Platform Economy*, MBA (Trimester V), SBM-NMIMS · FT26 Group A04.
 Prototype designed and built by **Bhavna98**.
 
-> **Disclaimer:** This is a student prototype built for coursework. It is **not affiliated with, endorsed by or connected to Paytm** or any lender. All shops, people, lenders and figures are **synthetic**. Nothing here is a credit decision or financial advice.
+> **Disclaimer:** This is an academic prototype built for coursework. It is **not affiliated with, endorsed by or connected to PayTM** or any lender. All shops, people, lenders and figures are **synthetic**. Nothing here is a credit decision or financial advice.
 
 **Live demo:** https://bhavna98.github.io/merchant-credit-copilot/
 **Lender and Paytm back office:** https://bhavna98.github.io/merchant-credit-copilot/backoffice.html
