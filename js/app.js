@@ -55,7 +55,7 @@
 
   // ---------- state ----------
   var st = { screen: 'splash', history: [], lang: 'en', mid: 'sunita', loanOverride: null, regOverride: null, bankAdded: false, mode: 'daily', need: null, stabLevel: null, showWhy: false, offer: null, appId: null, understood: false };
-  try { var saved = JSON.parse(localStorage.getItem('mcc_app_state') || '{}'); if (saved.mid) st.mid = saved.mid; if (saved.lang) st.lang = saved.lang; } catch (e) {}
+  try { var saved = JSON.parse(localStorage.getItem('mcc_app_state') || '{}'); if (saved.mid) st.mid = saved.mid; } catch (e) {} // every visit starts in English; the merchant picks a language each time
 
   function resetJourney() { st.loanOverride = null; /* st.own is kept */ st.regOverride = null; st.bankAdded = false; st.mode = 'daily'; st.need = null; st.stabLevel = null; st.showWhy = false; st.offer = null; st.appId = null; st.understood = false; }
   function go(screen) { st.history.push(st.screen); st.screen = screen; render(); window.scrollTo(0, 0); }
@@ -86,7 +86,7 @@
     return '<div class="banner">' + t('banner') + ' · <b>' + t(S.mode() === 'supabase' ? 'modeShared' : 'modeOffline') + '</b></div>' +
       '<div class="top"><div class="toprow">' +
       (opts.noBack ? '<span></span>' : '<button class="back" data-act="back">' + t('back') + '</button>') +
-      '<span class="lang-tag">' + t('shownIn', { lang: I.native(st.lang) }) + '</span></div>' +
+      '<button class="lang-tag" data-act="changeLang" aria-label="' + t('chooseLang') + '">' + t('shownIn', { lang: I.native(st.lang) }) + ' ▾</button></div>' +
       (n ? '<div class="steps" aria-hidden="true">' + steps + '</div><div class="stepnote">' + t('step', { n: n }) + '</div>' : '') +
       '</div><main class="body">' + inner + '</main>';
   }
@@ -534,8 +534,11 @@
     switch (act) {
       case 'back': back(); break;
       case 'go': go(el.getAttribute('data-to')); if (SB && el.getAttribute('data-to') === 'myapps') S.refresh().then(render); break;
+      case 'changeLang': st.langReturn = st.screen; go('lang'); break;
       case 'lang':
         st.lang = el.getAttribute('data-lang'); remember();
+        // changed from the label on a later screen: go back to where the merchant was
+        if (st.langReturn) { st.screen = st.langReturn; st.langReturn = null; st.history.pop(); render(); window.scrollTo(0, 0); break; }
         // Already signed in (shared database): go straight to the shop, or to finishing registration.
         var who = SB && S.me();
         if (who && who.role === 'unregistered') st.regFinish = true;
