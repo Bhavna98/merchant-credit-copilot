@@ -70,7 +70,7 @@
     };
     return '<div class="banner">Academic prototype · FT26 Group A04, SBM-NMIMS · synthetic data · not affiliated with or endorsed by Paytm · not a credit decision · fictional lenders' + (window.MCCStore && window.MCCStore.mode() === 'supabase' ? ' · <b>shared database</b>' : ' · <b>offline demo: data stays in this browser</b>') + '</div>' +
       '<main class="signin"><div class="card signin-card"><div class="bo-brand">' + LOGO + '<b>Merchant Credit Copilot</b></div>' +
-      '<h1>Back-office sign-in</h1><p class="muted">' + (SB ? 'Demo accounts stored in Supabase; the demo password is in the README. A real system would use each lender\'s and Paytm\'s own single sign-on.' : 'Offline demo: one click, no password. A real system would use each lender\'s and Paytm\'s own single sign-on.') + '</p>' +
+      '<h1>Back-office sign-in</h1>' +
       (ui.loginError ? '<div class="note amber">' + esc(ui.loginError) + '</div>' : '') +
       '<div class="small" style="font-weight:600;text-transform:uppercase;letter-spacing:.4px">Lenders: each sees only its own applications</div>' +
       ['rahul', 'anjali', 'suresh', 'farah', 'vikram'].map(function (k) { return person(k, false); }).join('') +
