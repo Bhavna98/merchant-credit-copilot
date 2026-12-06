@@ -16,7 +16,7 @@ Many kirana stores, pharmacies and wholesalers have years of trading but no cred
 
 ## What the prototype does
 
-**Merchant app** (phone-first, in English, Hindi, Marathi and Bengali):
+**Merchant app** (phone-first, in English, Hindi, Marathi and Bangla):
 - Signs in with a Paytm for Business account. The shop details are pre-filled.
 - Asks for clear consent before sharing any data, and the consent can be withdrawn later.
 - Turns 12 months of sales into a cash-flow score (bands A to D) and explains what helped and what held it back.
