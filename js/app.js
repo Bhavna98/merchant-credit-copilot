@@ -161,7 +161,7 @@
             '<button class="btn" data-act="sbLogin" data-val="' + esc(x.email) + '"' + (st.busy ? ' disabled' : '') + '>' + (st.busy ? t('signingIn') : t('signIn')) + '</button></div>' : '') + '</div>';
       }).join('');
       return frame('<div style="display:flex;flex-direction:column;gap:6px"><h1>' + t('loginTitle') + '</h1>' +
-        '<p class="muted">' + t('loginSubSB') + '</p></div>' +
+        '</div>' +
         (st.loginError ? '<div class="note amber">' + esc(st.loginError) + '</div>' : '') +
         '<div style="display:flex;flex-direction:column;gap:10px">' + accts + '</div>' +
         '<div class="card tint"><b>' + t('regAsk') + '</b><span class="small">' + t('regAskSub') + '</span><button class="btn" data-act="regStart">' + t('regBtn') + '</button></div>' +
@@ -173,7 +173,7 @@
       return '<button class="who' + (x.id === st.mid ? ' on' : '') + '" data-act="login" data-val="' + x.id + '"><b>' + esc(x.owner) + ' · ' + esc(x.shop) + '</b><span>' + segC(x.segment) + ', ' + esc(x.area) + ' · ' + sub + '</span></button>';
     }).join('');
     return frame('<div style="display:flex;flex-direction:column;gap:6px"><h1>' + t('loginTitle') + '</h1>' +
-      '<p class="muted">' + t('loginSubLocal') + '</p></div>' +
+      '</div>' +
       '<div style="display:flex;flex-direction:column;gap:10px">' + acct + '</div>' +
       '<button class="btn secondary" data-act="go" data-to="own">' + t('tryOwn') + '</button>');
   };
