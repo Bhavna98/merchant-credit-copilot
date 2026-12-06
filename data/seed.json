@@ -533,7 +533,7 @@
    "merchantId": "mousumi",
    "data": "Business profile; 17 weeks of Paytm sales; bank deposits (Account Aggregator, simulated)",
    "purpose": "Loan assessment",
-   "language": "Bengali",
+   "language": "Bangla",
    "ago": 44.2,
    "validDays": 90
   }
@@ -573,7 +573,7 @@
    "ago": 44.2,
    "actor": "mousumi",
    "event": "Consent given (CNS-8MD3B)",
-   "detail": "Shown in Bengali"
+   "detail": "Shown in Bangla"
   },
   {
    "ago": 44,

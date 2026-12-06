@@ -1,7 +1,7 @@
 merchant_id,owner,shop,segment,area,paytm_since,years_in_business_self_declared,need_inr,purpose,language,existing_loan,existing_monthly_repayment_inr,registration,bureau_result_synthetic,women_led,weeks_on_paytm
 sunita,Sunita Patil,Sunita General Stores,kirana,Andheri,March 2023,6,40000,Diwali stock,Hindi,,0,Udyam,"Record found, no active loans",true,52
 imran,Imran Shaikh,Imran Medical,pharmacy,Kurla,December 2024,4,60000,New medicine stock,Hindi,Bank business loan Rs 30000,1500,GST (voluntary),"Record found, 1 active loan",false,52
-mousumi,Mousumi Das,Mousumi Stores,kirana,Navi Mumbai,August 2026,8,25000,New fridge,Bengali,,0,Not yet,"No record, new to credit",true,17
+mousumi,Mousumi Das,Mousumi Stores,kirana,Navi Mumbai,August 2026,8,25000,New fridge,Bangla,,0,Not yet,"No record, new to credit",true,17
 dinesh,Dinesh Jain,Jain Traders,wholesale,Bhiwandi,June 2022,9,150000,Bulk festive stock,Hindi,,0,"GST (required, over Rs 40 lakh)","Record found, no active loans",false,52
 prakash,Prakash Shetty,Shetty Provision Stores,kirana,Dadar,December 2025,10,75000,Shop shelving,Marathi,,0,Udyam,"Record found, no active loans",false,52
 kavita,Kavita Desai,Desai Pharmacy,pharmacy,Chembur,December 2025,7,55000,Cold-storage stock,English,,0,Not yet,"No record, new to credit",true,52

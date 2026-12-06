@@ -657,7 +657,7 @@
   };
 
   var NATIVE = { en: 'English', hi: 'हिन्दी', mr: 'मराठी', bn: 'বাংলা' };
-  var ENGLISH = { en: 'English', hi: 'Hindi', mr: 'Marathi', bn: 'Bengali' };
+  var ENGLISH = { en: 'English', hi: 'Hindi', mr: 'Marathi', bn: 'Bangla' };
 
   function fill(text, vars) {
     if (!vars) return text;
@@ -665,7 +665,7 @@
   }
 
   window.MCCi18n = {
-    langs: [['en', 'English', 'English'], ['hi', 'हिन्दी', 'Hindi'], ['mr', 'मराठी', 'Marathi'], ['bn', 'বাংলা', 'Bengali']],
+    langs: [['en', 'English', 'English'], ['hi', 'हिन्दी', 'Hindi'], ['mr', 'मराठी', 'Marathi'], ['bn', 'বাংলা', 'Bangla']],
     codes: ['en', 'hi', 'mr', 'bn'],
     // English name, used in records (consent log) so staff can read them
     name: function (code) { return ENGLISH[code] || 'English'; },

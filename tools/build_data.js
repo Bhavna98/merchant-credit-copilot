@@ -109,7 +109,7 @@ const DEMO = [
   { id: 'imran', owner: 'Imran Shaikh', shop: 'Imran Medical', segment: 'pharmacy', area: 'Kurla', paytmSince: 'December 2024', years: 4, need: 60000, purpose: 'New medicine stock', language: 'Hindi',
     existingLoan: { what: 'Bank business loan', amount: 30000, monthly: 1500 }, registration: 'GST (voluntary)', bureau: 'Record found, 1 active loan', womenLed: false,
     gen: { monthly: 50000, growth: 0.15, noise: 0.075, zeroDays: 7, payers: 'mid', festival: [30, 41, 1.12] }, target: [12, 17, 18, 10, 10] },
-  { id: 'mousumi', owner: 'Mousumi Das', shop: 'Mousumi Stores', segment: 'kirana', area: 'Navi Mumbai', paytmSince: 'August 2026', years: 8, need: 25000, purpose: 'New fridge', language: 'Bengali',
+  { id: 'mousumi', owner: 'Mousumi Das', shop: 'Mousumi Stores', segment: 'kirana', area: 'Navi Mumbai', paytmSince: 'August 2026', years: 8, need: 25000, purpose: 'New fridge', language: 'Bangla',
     existingLoan: null, registration: 'Not yet', bureau: 'No record, new to credit', womenLed: true,
     gen: { monthly: 45000, growth: 0.07, noise: 0.16, zeroDays: 9, payers: 'mid', paytmWeeks: 17 }, target: [12, 12, 10, 10, 10] },
   { id: 'dinesh', owner: 'Dinesh Jain', shop: 'Jain Traders', segment: 'wholesale', area: 'Bhiwandi', paytmSince: 'June 2022', years: 9, need: 150000, purpose: 'Bulk festive stock', language: 'Hindi',

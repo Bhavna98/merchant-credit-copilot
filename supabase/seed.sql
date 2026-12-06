@@ -33,7 +33,7 @@ insert into public.lenders (id, name, kind, min_band, min_amount, max_amount, ra
 insert into public.merchants (id, owner, shop, segment, area, paytm_since, years, need, purpose, language, existing_loan, registration, bureau) values
   ('sunita', 'Sunita Patil', 'Sunita General Stores', 'kirana', 'Andheri', 'March 2023', 6, 40000, 'Diwali stock', 'Hindi', null, 'Udyam', 'Record found, no active loans'),
   ('imran', 'Imran Shaikh', 'Imran Medical', 'pharmacy', 'Kurla', 'December 2024', 4, 60000, 'New medicine stock', 'Hindi', '{"what":"Bank business loan","amount":30000,"monthly":1500}'::jsonb, 'GST (voluntary)', 'Record found, 1 active loan'),
-  ('mousumi', 'Mousumi Das', 'Mousumi Stores', 'kirana', 'Navi Mumbai', 'August 2026', 8, 25000, 'New fridge', 'Bengali', null, 'Not yet', 'No record, new to credit'),
+  ('mousumi', 'Mousumi Das', 'Mousumi Stores', 'kirana', 'Navi Mumbai', 'August 2026', 8, 25000, 'New fridge', 'Bangla', null, 'Not yet', 'No record, new to credit'),
   ('dinesh', 'Dinesh Jain', 'Jain Traders', 'wholesale', 'Bhiwandi', 'June 2022', 9, 150000, 'Bulk festive stock', 'Hindi', null, 'GST (required, over Rs 40 lakh)', 'Record found, no active loans'),
   ('prakash', 'Prakash Shetty', 'Shetty Provision Stores', 'kirana', 'Dadar', 'December 2025', 10, 75000, 'Shop shelving', 'Marathi', null, 'Udyam', 'Record found, no active loans'),
   ('kavita', 'Kavita Desai', 'Desai Pharmacy', 'pharmacy', 'Chembur', 'December 2025', 7, 55000, 'Cold-storage stock', 'English', null, 'Not yet', 'No record, new to credit');
@@ -366,7 +366,7 @@ insert into public.consents (id, merchant_id, data, purpose, language, given_at,
   ('CNS-4WD8J', 'dinesh', 'Business profile; 52 weeks of Paytm sales', 'Loan assessment', 'Hindi', now() - interval '26.1 hours', (now() - interval '26.1 hours' + interval '90 days')::date),
   ('CNS-5HD4W', 'kavita', 'Business profile; 52 weeks of Paytm sales', 'Loan assessment', 'English', now() - interval '22.1 hours', (now() - interval '22.1 hours' + interval '90 days')::date),
   ('CNS-6SU2T', 'sunita', 'Business profile; 52 weeks of Paytm sales', 'Loan assessment', 'Hindi', now() - interval '40.1 hours', (now() - interval '40.1 hours' + interval '90 days')::date),
-  ('CNS-8MD3B', 'mousumi', 'Business profile; 17 weeks of Paytm sales; bank deposits (Account Aggregator, simulated)', 'Loan assessment', 'Bengali', now() - interval '44.2 hours', (now() - interval '44.2 hours' + interval '90 days')::date);
+  ('CNS-8MD3B', 'mousumi', 'Business profile; 17 weeks of Paytm sales; bank deposits (Account Aggregator, simulated)', 'Loan assessment', 'Bangla', now() - interval '44.2 hours', (now() - interval '44.2 hours' + interval '90 days')::date);
 
 -- Applications are inserted as the database owner, so the change rules (trigger) do not apply to seed rows.
 alter table public.applications disable trigger guard_application_update;
@@ -394,7 +394,7 @@ insert into public.audit_log (at, actor, event, detail) values
   (now() - interval '48.1 hours', 'prakash', 'Consent given (CNS-3QX9P)', 'Shown in Marathi'),
   (now() - interval '48 hours', 'prakash', 'Applied to Arvesh Finance', 'Rs 70,000 (lower lender-specific offer; asked Rs 75,000), Rs 275 a day, 24.1% APR'),
   (now() - interval '45 hours', 'imran', 'Cancelled by you in cooling-off (APP-1001)', 'No fee or penalty'),
-  (now() - interval '44.2 hours', 'mousumi', 'Consent given (CNS-8MD3B)', 'Shown in Bengali'),
+  (now() - interval '44.2 hours', 'mousumi', 'Consent given (CNS-8MD3B)', 'Shown in Bangla'),
   (now() - interval '44 hours', 'mousumi', 'Applied to Mitavya Finance', 'Rs 25,000, Rs 146 a day, 32.3% APR'),
   (now() - interval '40.1 hours', 'sunita', 'Consent given (CNS-6SU2T)', 'Shown in Hindi'),
   (now() - interval '40 hours', 'sunita', 'Applied to Tarani Bank', 'Rs 40,000, Rs 119 a day, 18.1% APR'),
