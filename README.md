@@ -63,7 +63,6 @@ To run the tests: `npm test`. To check the live database: `node tests/live_check
 
 - The scoring rules and affordability shares are illustrative pilot assumptions, calibrated on synthetic data.
 - Credit bureau checks, real Account Aggregator links and disbursal are simulated.
-- The Hindi, Marathi and Bengali texts are awaiting review by native speakers.
 
 ## Licence
 
